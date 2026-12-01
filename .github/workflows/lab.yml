@@ -26,7 +26,9 @@ on:
   repository_dispatch:
     types: [paper-tick]
   schedule:
-    - cron: '04,14,24,34,44,54 * * * *'
+    # Re-registered 2026-12-01 after an observed multi-hour schedule gap.
+    # Keep away from hour boundaries; GitHub schedule remains best-effort.
+    - cron: '06,16,26,36,46,56 * * * *'
 permissions:
   contents: write
 concurrency:
