@@ -69,7 +69,7 @@ class GuardianTests(unittest.TestCase):
     def test_three_native_cron_clocks_are_staggered(self):
         root = Path(__file__).resolve().parents[1] / ".github" / "workflows"
         expected = {
-            "lab.yml": [4, 14, 24, 34, 44, 54],
+            "lab.yml": [6, 16, 26, 36, 46, 56],
             "health.yml": [9, 19, 29, 39, 49, 59],
             "rescue.yml": [2, 12, 22, 32, 42, 52],
         }
