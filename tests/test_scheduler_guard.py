@@ -70,8 +70,8 @@ class GuardianTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1] / ".github" / "workflows"
         expected = {
             "lab.yml": [6, 16, 26, 36, 46, 56],
-            "health.yml": [9, 19, 29, 39, 49, 59],
-            "rescue.yml": [2, 12, 22, 32, 42, 52],
+            "health.yml": [8, 18, 28, 38, 48, 58],
+            "rescue.yml": [3, 13, 23, 33, 43, 53],
         }
         seen = set()
         for filename, minutes in expected.items():
@@ -91,7 +91,7 @@ class GuardianTests(unittest.TestCase):
     def test_fallback_clock_shares_original_guardian_mutex(self):
         root=Path(__file__).resolve().parents[1] / ".github" / "workflows"
         text=(root / "paper-sampling-backstop.yml").read_text(encoding="utf-8")
-        self.assertIn("cron: '07,37 * * * *'",text)
+        self.assertIn("cron: '05,35 * * * *'",text)
         self.assertIn("group: schedule-guardian-main",text)
         self.assertIn("cancel-in-progress: false",text)
         self.assertIn("python audit.py",text)
@@ -104,7 +104,7 @@ class GuardianTests(unittest.TestCase):
         self.assertNotIn("place order",text)
         for name in ("lab.yml","health.yml","rescue.yml"):
             source=(root / name).read_text(encoding="utf-8")
-            self.assertNotIn("cron: '07,37 * * * *'",source)
+            self.assertNotIn("cron: '05,35 * * * *'",source)
 
     def test_recovery_workflows_share_lease_and_ignore_foreign_pull_requests(self):
         root = Path(__file__).resolve().parents[1] / ".github" / "workflows"
