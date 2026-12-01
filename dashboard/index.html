@@ -53,7 +53,7 @@ footer{padding:24px 0;font-size:12px;color:#7f91aa}
 <p class="note">Parameters are screened with chronological evaluation, assumed fees and modelled frictions. A positive backtest is not proof of trading edge. Prospective v8 positions are separate.</p>
 </section>
 <section class="panel"><div class="overline"><h2>Strategy × horizon</h2><span class="muted">Research thresholds: 10 / 30 / 50 closures</span></div><div id="strategies" class="scroll"></div></section>
-<section class="panel"><div class="overline"><h2>Individual experiment ledger</h2><span class="muted">All active + 80 most recent closes; full history in event files</span></div><div id="trades" class="scroll"></div></section>
+<section class="panel"><div class="overline"><h2>Recent experiment ledger</h2><span class="muted">All active + latest 80 closed records</span></div><div id="trades" class="scroll"></div><p class="note">This table is a recent-record view, not the complete trade history. The canonical v8 history is preserved in the immutable monthly/daily event shards. <a href="https://github.com/0xzein-eth/crypto-strategy-lab/tree/main/data/events" target="_blank" rel="noopener">Browse all event shards</a> · <a href="https://github.com/0xzein-eth/crypto-strategy-lab/blob/main/data/report.json" target="_blank" rel="noopener">View complete aggregate report</a>.</p><p class="muted">Legacy IDs LAB-074–115 are not part of the v8 ledger. The repository’s original v7 ledger has been empty since its first recorded commits; those older records must be recovered from their original external export before they can be safely reconciled.</p></section>
 <section class="panel"><h2>Research limitations</h2><ul class="warnings" id="limitations"><li>Waiting for reports.</li></ul>
 <p class="muted" id="updated"></p></section>
 <footer>Paper-only. No exchange account or trading credentials. <a href="https://github.com/0xzein-eth/crypto-strategy-lab">View repository</a> · <a href="https://github.com/0xzein-eth/crypto-strategy-lab/tree/main/data/events">Auditable event history</a> · Last refreshed <span id="refresh-at">—</span></footer>
@@ -128,7 +128,7 @@ const total=Math.max(1,report.closed||0),covered=eligible.n||0;
 $("venue-bar").style.width=(100*covered/total).toFixed(1)+"%";
 $("venue-caption").textContent=covered+" of "+(report.closed??0)+" closes are timely observations of perpetual quotes (not real fills).";
 $("limitations").innerHTML=(report.limitations||["First v8 run has not yet completed."]).map(x=>"<li>"+esc(x)+"</li>").join("");
-$("updated").textContent="Last run: "+wib(report.timestamp)+". Historical LAB-074…115 excluded pending independent verification.";
+$("updated").textContent="Last canonical v8 observation: "+wib(report.timestamp)+". The table above is intentionally limited; complete v8 history remains in the immutable event shards.";
 const cp=report.capacity_policy||{}, stress=report.friction_stress_scenario||{};
 $("scale").innerHTML='<p><strong>Markets in catalog:</strong> '+esc(report.universe_size??"—")+
 ' · <strong>Next scheduled scans:</strong> every 10 min (best-effort)'+
