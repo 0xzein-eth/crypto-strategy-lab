@@ -158,6 +158,25 @@ class EquityUniverseTests(unittest.TestCase):
             self.assertEqual(bar["last_complete_session"],expected)
             self.assertNotEqual(last,int(today.timestamp()))
 
+    def test_source_preserves_dividend_amount_and_split_ratio(self):
+        market="NASDAQ"
+        symbol=universe.MARKETS[market]["symbols"][0]
+        now=when(market)
+        payload=yahoo(market,symbol,now)
+        zone=ZoneInfo(universe.MARKETS[market]["timezone"])
+        dividend_day=dt.datetime(2026,10,19,9,tzinfo=zone)
+        split_day=dt.datetime(2026,10,16,9,tzinfo=zone)
+        payload["chart"]["result"][0]["events"]={
+            "dividends":{"d1":{"date":int(dividend_day.timestamp()),"amount":0.25}},
+            "splits":{"s1":{"date":int(split_day.timestamp()),"numerator":2,
+                            "denominator":1,"splitRatio":"2:1"}},
+        }
+        result=source.parse(payload,symbol,market,now=now)
+        self.assertIn({"date":"2026-10-19","type":"dividend","amount":0.25},
+                      result["corporate_actions"])
+        self.assertIn({"date":"2026-10-16","type":"split","numerator":2,"denominator":1},
+                      result["corporate_actions"])
+
 
 class EquityForwardTests(unittest.TestCase):
     def test_first_prospective_snapshot_writes_only_one_market(self):
@@ -217,6 +236,38 @@ class EquityForwardTests(unittest.TestCase):
                 self.assertLessEqual(len(result["open_positions"]),3)
                 self.assertEqual(result["closed_trades"],0)
                 self.assertEqual(result["real_orders"],0)
+
+                # The following session carries an actual split and cash
+                # dividend for one held name. Shares adjust; dividend stays
+                # an unpaid receivable and cannot fund another entry.
+                action_day="2026-10-22"
+                action_tick=copy.deepcopy(later)
+                action_tick["session"]=action_day
+                action_tick["observed_at_utc"]=source.iso(dt.datetime(
+                    2026,10,22,21,10,tzinfo=ZoneInfo("America/New_York")))
+                for row in action_tick["assets"].values():
+                    bar=copy.deepcopy(row["history"][-1])
+                    bar["date"]=action_day
+                    row["history"]=row["history"][1:]+[bar]
+                    row["last_bar"]=bar
+                    row["history_sha256"]=source.sha(row["history"])
+                    row["signals"]={**strategies.signals(row["history"]),
+                                    **experimental.signals(row["history"])}
+                held=result["open_positions"][0]
+                held_row=action_tick["assets"][held["symbol"]]
+                held_row["actions"][action_day]=["splits","dividends"]
+                held_row["corporate_actions"]=[
+                    {"date":action_day,"type":"split","numerator":2,"denominator":1},
+                    {"date":action_day,"type":"dividend","amount":0.25},
+                ]
+                events=forward.append(events,action_tick)
+                adjusted=forward.replay(events,market)
+                after=next(p for p in adjusted["open_positions"] if p["id"]==held["id"])
+                self.assertEqual(float(after["units"]),float(held["units"])*2)
+                self.assertEqual(
+                    adjusted["unsettled_dividend_receivables"][-1]["amount"],
+                    str((float(held["units"])*2*0.25).__round__(2)))
+                self.assertEqual(adjusted["real_orders"],0)
 
 
 class EquityHistoryTests(unittest.TestCase):
