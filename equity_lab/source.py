@@ -118,16 +118,43 @@ def parse(payload,symbol,market_name,*,now,is_benchmark=False):
     if (local.date()-dt.date.fromisoformat(days[-1])).days>MAX_MARKET_STALE_DAYS:
         raise ValueError("DATA_STALE: latest completed venue session too old")
     actions={}
+    corporate_actions=[]
     for key in ("splits","dividends"):
         for ev in ((raw.get("events") or {}).get(key) or {}).values():
             when=dt.datetime.fromtimestamp(int(ev["date"]),ZoneInfo(config["timezone"])).date().isoformat()
             actions.setdefault(when,[]).append(key)
+            if key=="dividends":
+                amount=ev.get("amount")
+                if (not isinstance(amount,(int,float)) or isinstance(amount,bool) or
+                    not math.isfinite(amount) or amount<=0):
+                    raise ValueError("CORPORATE_ACTION_INVALID: dividend amount missing or invalid")
+                corporate_actions.append({"date":when,"type":"dividend",
+                                          "amount":round(float(amount),8)})
+            else:
+                numerator=ev.get("numerator")
+                denominator=ev.get("denominator")
+                if numerator is None or denominator is None:
+                    ratio=str(ev.get("splitRatio",""))
+                    parts=ratio.split(":")
+                    if len(parts)==2:
+                        numerator,denominator=parts
+                try:
+                    numerator=int(numerator)
+                    denominator=int(denominator)
+                except (TypeError,ValueError):
+                    raise ValueError("CORPORATE_ACTION_INVALID: split ratio missing or invalid")
+                if numerator<=0 or denominator<=0:
+                    raise ValueError("CORPORATE_ACTION_INVALID: split ratio must be positive")
+                corporate_actions.append({"date":when,"type":"split",
+                                          "numerator":numerator,"denominator":denominator})
+    corporate_actions.sort(key=lambda x:(x["date"],x["type"]))
     return {
         "symbol":symbol,"market":market_name,"currency":config["currency"],
         "provider":"unofficial-yahoo-chart","is_nontradable_benchmark":bool(is_benchmark),
         "observed_at_utc":iso(now),"last_complete_session":days[-1],
         "history":history,"history_sha256":sha(history),
-        "corporate_action_dates":actions,"actual_exchange_fills":0,
+        "corporate_action_dates":actions,"corporate_actions":corporate_actions,
+        "actual_exchange_fills":0,
     }
 
 
