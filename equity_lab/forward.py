@@ -72,6 +72,7 @@ def snapshot(feed):
             "history_sha256":source.sha(bars),
             "full_source_sha256":data["history_sha256"],
             "actions":data.get("corporate_action_dates",{}),
+            "corporate_actions":data.get("corporate_actions",[]),
             "signals":{**strategies.signals(bars),**experimental.signals(bars)},
         }
     if len(assets)<8:raise ValueError("DATA_INSUFFICIENT: fewer than 8 authentic ticker snapshots")
@@ -116,6 +117,17 @@ def check_snapshot(tick):
             raise ValueError("SIGNAL_INTEGRITY: rule drift or lookahead")
         if bars[-1]["date"]!=tick["session"]:
             raise ValueError("CLOCK_INTEGRITY: a ticker has stale EOD price")
+        for action in entry.get("corporate_actions",[]):
+            if action.get("type")=="dividend":
+                amount=dec(action.get("amount"))
+                if amount<=0 or not action.get("date"):
+                    raise ValueError("CORPORATE_ACTION_INVALID: bad dividend detail")
+            elif action.get("type")=="split":
+                if (int(action.get("numerator",0))<=0 or
+                    int(action.get("denominator",0))<=0 or not action.get("date")):
+                    raise ValueError("CORPORATE_ACTION_INVALID: bad split detail")
+            else:
+                raise ValueError("CORPORATE_ACTION_INVALID: unknown action type")
     if tick["benchmark_last_bar"] is not None and tick["benchmark_last_bar"]["date"]!=tick["session"]:
         raise ValueError("BENCHMARK_INTEGRITY: mixed trading days")
     return day
@@ -170,6 +182,7 @@ def replay(events,market):
     lot=int(conf["lot"])
     positions={}
     settlements=[]
+    dividend_receivables=[]
     closes=[]
     curve=[]
     peak=cash
@@ -190,11 +203,34 @@ def replay(events,market):
         assets=tick["assets"]
         # Exits first. No recorded same-day OPEN => position remains open,
         # marked UNPRICED in equity, with further entries frozen.
+        previous_session=events[i-1]["snapshot"]["session"] if i else None
         for symbol,pos in list(positions.items()):
             row=assets.get(symbol)
             if row is None:continue
-            if any(pos["entry_date"]<=action<=session for action in row["actions"]):
-                raise ValueError("CORPORATE_ACTION_UNMODELED: cannot assert cash/share balance")
+            if previous_session:
+                details={(a["date"],a["type"]):a
+                         for a in row.get("corporate_actions",[])}
+                for action_date,kinds in sorted(row.get("actions",{}).items()):
+                    if not (previous_session<action_date<=session and
+                            pos["entry_date"]<action_date):
+                        continue
+                    for kind in sorted(kinds,key=lambda x:0 if x=="splits" else 1):
+                        action_type={"splits":"split","dividends":"dividend"}.get(kind)
+                        detail=details.get((action_date,action_type))
+                        if detail is None:
+                            raise ValueError("CORPORATE_ACTION_DETAILS_MISSING: cannot reconcile held position")
+                        if action_type=="split":
+                            ratio=dec(detail["numerator"])/dec(detail["denominator"])
+                            pos["units"]=str((dec(pos["units"])*ratio).normalize())
+                        elif action_type=="dividend":
+                            accrued=dec(detail["amount"])*dec(pos["units"])
+                            dividend_receivables.append({
+                                "symbol":symbol,"ex_date":action_date,
+                                "amount":money(accrued),"currency":currency,
+                                "status":"ACCRUED_UNPAID_NOT_AVAILABLE_AS_CASH",
+                            })
+                        else:
+                            raise ValueError("CORPORATE_ACTION_INVALID: unsupported action")
             if i-int(pos["session_index"])<HOLD_SESSIONS:continue
             price=dec(row["last_bar"]["open"])*(1-adverse)
             gross=dec(pos["units"])*price
@@ -222,7 +258,8 @@ def replay(events,market):
             dec(assets[symbol]["last_bar"]["close"])*dec(pos["units"])*(1-sell_fee)
             for symbol,pos in positions.items() if symbol in assets)
         pending=sum(dec(x["amount"]) for x in settlements)
-        equity=cash+pending+estimated_assets if fully_marked else None
+        dividend_asset=sum(dec(x["amount"]) for x in dividend_receivables)
+        equity=cash+pending+dividend_asset+estimated_assets if fully_marked else None
         if equity is not None:
             peak=max(peak,equity)
             max_dd=max(max_dd,(peak-equity)/peak if peak else Decimal("0"))
@@ -265,7 +302,7 @@ def replay(events,market):
                 ident=hashlib.sha256(
                     (market+":"+session+":"+symbol+":"+arm).encode()).hexdigest()[:18]
                 positions[symbol]={
-                    "id":ident,"units":units,"entry_date":session,
+                    "id":ident,"symbol":symbol,"units":units,"entry_date":session,
                     "strategy":arm,"session_index":i,
                     "entry_fee":money(entry_fee),"gross_cost":money(cost),
                     "modeled_fill_price":money(price),
@@ -278,12 +315,14 @@ def replay(events,market):
             dec(assets[symbol]["last_bar"]["close"])*dec(pos["units"])*(1-sell_fee)
             for symbol,pos in positions.items() if symbol in assets)
         pending=sum(dec(x["amount"]) for x in settlements)
-        equity=cash+pending+marked_assets if fully_marked else None
+        dividend_asset=sum(dec(x["amount"]) for x in dividend_receivables)
+        equity=cash+pending+dividend_asset+marked_assets if fully_marked else None
         if equity is not None:
             peak=max(peak,equity)
             max_dd=max(max_dd,(peak-equity)/peak if peak else Decimal("0"))
         curve.append({"session":session,"cash":money(cash),
                       "receivables":money(sum(dec(x["amount"]) for x in settlements)),
+                      "dividend_receivables":money(dividend_asset),
                       "simulated_equity":money(equity) if equity is not None else None,
                       "positions":len(positions),"marked_from_complete_eod":fully_marked})
         last_source=event["hash"]
@@ -325,6 +364,7 @@ def replay(events,market):
         "max_observed_drawdown_pct":round(float(max_dd*100),5),
         "open_positions":list(positions.values()),
         "unsettled_receivables":settlements,
+        "unsettled_dividend_receivables":dividend_receivables,
         "closed_trades_detail":closes[-100:],
         "per_strategy":strategy_results,
         "observed_last_session_symbol_count":(len(events[-1]["snapshot"]["assets"]) if events else 0),
@@ -338,6 +378,8 @@ def replay(events,market):
         "benchmark_index_only_nontradable":conf["benchmark"],
         "currency_conversion_performed":False,
         "corporate_action_cash_dividends_not_accrued":True,
+        "corporate_action_dividends_accrued_as_unpaid_receivables":True,
+        "corporate_action_splits_applied_to_units":True,
         "no_automatic_champion_or_strategy_promotion":True,
         "future_open_fills_are_retrospective_hypotheticals":True,
         "equity_curve":curve,

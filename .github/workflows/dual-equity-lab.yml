@@ -36,7 +36,7 @@ jobs:
           python -m stock_lab.engine --verify-only
           python engine.py --verify-only
   nasdaq:
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '25 1 * * 2-6' || github.event.schedule == '55 3 * * 2-6'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event.schedule == '25 1 * * 2-6' || github.event.schedule == '55 3 * * 2-6'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     concurrency:
@@ -91,7 +91,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 21
   lq45:
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '35 12 * * 1-5' || github.event.schedule == '20 14 * * 1-5'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event.schedule == '35 12 * * 1-5' || github.event.schedule == '20 14 * * 1-5'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     concurrency:
