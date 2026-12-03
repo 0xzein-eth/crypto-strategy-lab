@@ -265,8 +265,8 @@ class EquityForwardTests(unittest.TestCase):
                 after=next(p for p in adjusted["open_positions"] if p["id"]==held["id"])
                 self.assertEqual(float(after["units"]),float(held["units"])*2)
                 self.assertEqual(
-                    adjusted["unsettled_dividend_receivables"][-1]["amount"],
-                    str((float(held["units"])*2*0.25).__round__(2)))
+                    float(adjusted["unsettled_dividend_receivables"][-1]["amount"]),
+                    float(held["units"])*2*0.25)
                 self.assertEqual(adjusted["real_orders"],0)
 
 
