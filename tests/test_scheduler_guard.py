@@ -58,6 +58,16 @@ class FakeApi:
             current = (self.next_runs if reads > 1 and
                        self.next_runs is not None else self.runs)
             return {"total_count": len(current), "workflow_runs": current}
+        if "/actions/runs/" in path and path.endswith("/jobs?per_page=40"):
+            run_id = int(path.split("/actions/runs/")[1].split("/")[0])
+            selected = next((item for item in self.runs
+                             if item.get("id") == run_id), None)
+            if selected is None:
+                raise AssertionError("unknown workflow run for jobs lookup")
+            if selected.get("job_started_at"):
+                return {"jobs": [{"status": "in_progress",
+                                  "started_at": selected["job_started_at"]}]}
+            return {"jobs": [{"status": "queued", "started_at": None}]}
         if path.endswith("actions/workflows/lab.yml/dispatches"):
             if payload != {"ref": "main"}:
                 raise AssertionError("unexpected dispatch arguments")
@@ -273,19 +283,31 @@ class GuardianTests(unittest.TestCase):
 
     def test_active_job_runtime_excludes_time_waiting_for_hosted_runner(self):
         queued_for_hours = run(300, "in_progress")
-        queued_for_hours["run_started_at"] = timestamp(30)
+        queued_for_hours.update(id=777, job_started_at=timestamp(30))
         api = FakeApi(report(50), [queued_for_hours])
         state = guard.execute("0xzein-eth/crypto-strategy-lab", api, NOW,
                               allow_dispatch=True)
         self.assertEqual(state["status"], "IN_FLIGHT")
         self.assertEqual(state["pending_age_minutes"], 30)
         self.assertEqual(state["workflow_created_age_minutes"], 300)
-        self.assertEqual(state["workflow_elapsed_basis"], "run_started_at")
+        self.assertEqual(state["workflow_elapsed_basis"], "job_started_at")
+        self.assertFalse(state["recovery_requested"])
+
+    def test_queued_workflow_is_not_mislabeled_as_a_stuck_worker(self):
+        queued_for_hours = run(300, "in_progress")
+        queued_for_hours["id"] = 778
+        api = FakeApi(report(300), [queued_for_hours])
+        state = guard.execute("0xzein-eth/crypto-strategy-lab", api, NOW,
+                              allow_dispatch=True)
+        self.assertEqual(state["status"], "IN_FLIGHT")
+        self.assertTrue(state["queue_delay_alert"])
+        self.assertTrue(state["observation_gap_alert"])
+        self.assertEqual(state["workflow_elapsed_basis"], "created_at")
         self.assertFalse(state["recovery_requested"])
 
     def test_active_job_is_stuck_only_after_runtime_threshold(self):
         actually_running_too_long = run(400, "in_progress")
-        actually_running_too_long["run_started_at"] = timestamp(235)
+        actually_running_too_long.update(id=779, job_started_at=timestamp(235))
         api = FakeApi(report(255), [actually_running_too_long])
         with self.assertRaisesRegex(RuntimeError, "STUCK_RUN"):
             guard.execute("0xzein-eth/crypto-strategy-lab", api, NOW,
