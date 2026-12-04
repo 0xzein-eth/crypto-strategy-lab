@@ -210,10 +210,17 @@ def evaluate_for_trigger(report, workflow_runs, now, threshold_minutes,
             # The report can be fresh while a successor has already queued.
             # Report this as IN_FLIGHT so the recheck is both safe and auditable.
             newest=max(active,key=lambda r:utc(r["created_at"]))
+            started=newest.get("job_started_at")
+            pending_age=minutes_since(started or newest["created_at"],now)
             state.update(status="IN_FLIGHT",
                          last_workflow_run=newest.get("html_url"),
-                         pending_age_minutes=minutes_since(newest["created_at"],now),
+                         pending_age_minutes=pending_age,
+                         workflow_elapsed_basis=("job_started_at" if started else "created_at"),
                          reason="A successor lab run already exists; no handoff needed")
+            if started:
+                state["workflow_created_age_minutes"]=minutes_since(newest["created_at"],now)
+            else:
+                state["queue_delay_alert"]=pending_age>PENDING_RUN_ALERT_MINUTES
         else:
             candidate=handoff_decision(report,workflow_runs,now,handoff_run_id)
             if candidate:
