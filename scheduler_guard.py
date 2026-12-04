@@ -100,9 +100,19 @@ def evaluate(report, workflow_runs, now, threshold_minutes=MAX_REPORT_AGE_MINUTE
     for item in runs:
         if item.get("status") in ("queued", "in_progress", "waiting",
                                   "pending", "requested"):
-            elapsed = minutes_since(item["created_at"], now)
+            # GitHub's created_at includes time spent waiting for a hosted
+            # runner. For an executing job, measure the stuck threshold from
+            # run_started_at so a long queue delay cannot masquerade as a
+            # hung worker. Queued jobs still use created_at.
+            started = item.get("run_started_at") if item.get("status") == "in_progress" else None
+            elapsed = minutes_since(started or item["created_at"], now)
             result["last_workflow_run"] = item.get("html_url")
             result["pending_age_minutes"] = elapsed
+            if started:
+                result["workflow_created_age_minutes"] = minutes_since(item["created_at"], now)
+                result["workflow_elapsed_basis"] = "run_started_at"
+            else:
+                result["workflow_elapsed_basis"] = "created_at"
             if elapsed > PENDING_RUN_ALERT_MINUTES:
                 result.update(status="STUCK", reason="An existing lab run is stuck; refusing duplicate dispatch")
             else:
