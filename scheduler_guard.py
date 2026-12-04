@@ -100,21 +100,28 @@ def evaluate(report, workflow_runs, now, threshold_minutes=MAX_REPORT_AGE_MINUTE
     for item in runs:
         if item.get("status") in ("queued", "in_progress", "waiting",
                                   "pending", "requested"):
-            # GitHub's created_at includes time spent waiting for a hosted
-            # runner. For an executing job, measure the stuck threshold from
-            # run_started_at so a long queue delay cannot masquerade as a
-            # hung worker. Queued jobs still use created_at.
-            started = item.get("run_started_at") if item.get("status") == "in_progress" else None
+            # The workflow-run timestamp is NOT the runner start: a run can
+            # wait for hours in a concurrency group before its job is assigned.
+            # execute() enriches active runs from the Jobs API with the actual
+            # job.started_at. Only a confirmed running job can be called STUCK.
+            started = item.get("job_started_at") if item.get("status") == "in_progress" else None
             elapsed = minutes_since(started or item["created_at"], now)
             result["last_workflow_run"] = item.get("html_url")
             result["pending_age_minutes"] = elapsed
             if started:
                 result["workflow_created_age_minutes"] = minutes_since(item["created_at"], now)
-                result["workflow_elapsed_basis"] = "run_started_at"
+                result["workflow_elapsed_basis"] = "job_started_at"
             else:
                 result["workflow_elapsed_basis"] = "created_at"
+                result["queue_delay_alert"] = elapsed > PENDING_RUN_ALERT_MINUTES
+                result.update(
+                    status="IN_FLIGHT",
+                    observation_gap_alert=True,
+                    reason=("The lab workflow is queued or has no confirmed running "
+                            "job; no duplicate writer is dispatched"))
+                return result
             if elapsed > PENDING_RUN_ALERT_MINUTES:
-                result.update(status="STUCK", reason="An existing lab run is stuck; refusing duplicate dispatch")
+                result.update(status="STUCK", reason="An executing lab job is stuck; refusing duplicate dispatch")
             else:
                 # Detect absence of genuine market observations *even while*
                 # a long-running paper job holds the canonical ledger lock.
@@ -249,6 +256,30 @@ class GithubAPI:
             raise RuntimeError("GITHUB_API_UNAVAILABLE: " + type(exc).__name__) from None
 
 
+def annotate_active_job_runtime(repo, api, workflow_runs):
+    """Attach actual runner start times for active main-branch jobs.
+
+    Workflow-run timestamps can include long concurrency-queue delays. The
+    Jobs API is authoritative for whether a runner has actually started.
+    """
+    prefix = "/repos/" + repo
+    for item in workflow_runs:
+        if (item.get("head_branch") != "main" or
+                item.get("status") != "in_progress" or
+                not isinstance(item.get("id"), int)):
+            continue
+        response = api.call(prefix + "/actions/runs/" +
+                            str(item["id"]) + "/jobs?per_page=40")
+        if not isinstance(response, dict) or not isinstance(response.get("jobs"), list):
+            raise RuntimeError("DATA_UNAVAILABLE: unable to inspect active lab job")
+        started = [job.get("started_at") for job in response["jobs"]
+                   if isinstance(job, dict) and job.get("status") == "in_progress"
+                   and job.get("started_at")]
+        if started:
+            item["job_started_at"] = min(started, key=utc)
+    return workflow_runs
+
+
 def execute(repo, api, now=None, allow_dispatch=False,
             threshold_minutes=MAX_REPORT_AGE_MINUTES,
             handoff_run_id=None):
@@ -262,7 +293,8 @@ def execute(repo, api, now=None, allow_dispatch=False,
                              "/runs?per_page=40")
     if not isinstance(runs_response, dict) or not isinstance(runs_response.get("workflow_runs"), list):
         raise RuntimeError("DATA_UNAVAILABLE: unable to inspect lab workflow status")
-    state = evaluate_for_trigger(report, runs_response["workflow_runs"], now,
+    workflow_runs = annotate_active_job_runtime(repo, api, runs_response["workflow_runs"])
+    state = evaluate_for_trigger(report, workflow_runs, now,
                                  threshold_minutes, handoff_run_id)
     if state["status"] == "STUCK":
         raise RuntimeError("STUCK_RUN: a workflow is still pending/running after " +
@@ -281,9 +313,9 @@ def execute(repo, api, now=None, allow_dispatch=False,
         if (not isinstance(current_runs, dict) or
                 not isinstance(current_runs.get("workflow_runs"), list)):
             raise RuntimeError("DATA_UNAVAILABLE: cannot confirm workflow queue")
+        fresh_runs = annotate_active_job_runtime(repo, api, current_runs["workflow_runs"])
         fresh_state = evaluate_for_trigger(
-            confirmation,current_runs["workflow_runs"],now,
-            threshold_minutes,handoff_run_id)
+            confirmation,fresh_runs,now,threshold_minutes,handoff_run_id)
         if fresh_state["status"] == "STUCK":
             raise RuntimeError("STUCK_RUN: primary workflow has stalled")
         if fresh_state["status"] != pending_type:
