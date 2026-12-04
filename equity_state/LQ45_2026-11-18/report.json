@@ -1,7 +1,7 @@
 {
   "benchmark_index_only_nontradable": "^JKSE",
-  "closed_pnl": "-7862.63",
-  "closed_trades": 3,
+  "closed_pnl": "50894.73",
+  "closed_trades": 5,
   "closed_trades_detail": [
     {
       "closed_at_eod": "2026-11-26",
@@ -44,6 +44,34 @@
       "strategy": "RSI_REVERT",
       "symbol": "AKRA.JK",
       "units": 1900
+    },
+    {
+      "closed_at_eod": "2026-12-04",
+      "exit_observed_after_daily_bar": true,
+      "id": "c4689df3f1e7c3c6a1",
+      "modeled_entry_fee": "3648.64",
+      "modeled_exit_fee": "6274.97",
+      "net_pnl": "67633.89",
+      "net_return_pct": 2.776342690234335,
+      "not_actual_broker_fill": true,
+      "opened_at_eod": "2026-11-26",
+      "strategy": "BREAKOUT20",
+      "symbol": "UNVR.JK",
+      "units": 1500
+    },
+    {
+      "closed_at_eod": "2026-12-04",
+      "exit_observed_after_daily_bar": true,
+      "id": "3177e2eb834c597422",
+      "modeled_entry_fee": "725.22",
+      "modeled_exit_fee": "1191.31",
+      "net_pnl": "-8876.53",
+      "net_return_pct": -1.8332046283724799,
+      "not_actual_broker_fill": true,
+      "opened_at_eod": "2026-11-26",
+      "strategy": "LOWVOL_MOM",
+      "symbol": "KLBF.JK",
+      "units": 600
     }
   ],
   "corporate_action_cash_dividends_not_accrued": true,
@@ -52,42 +80,20 @@
   "currency": "IDR",
   "currency_conversion_performed": false,
   "denials": {},
-  "eligible_signal_proposals_observed": 24,
+  "eligible_signal_proposals_observed": 26,
   "fixed_hold_trading_sessions": 5,
   "frozen_universe_target_count": 45,
   "future_open_fills_are_retrospective_hypotheticals": true,
-  "genuine_complete_sessions": 11,
+  "genuine_complete_sessions": 12,
   "initial_capital": "10000000.00",
-  "last_market_session": "2026-12-03",
-  "last_source_hash": "c036bcb0e5e485765d4ed6ce80e2ed0f66f42cc13486f4ad9c92bc7c15fb5c47",
-  "losses": 2,
+  "last_market_session": "2026-12-04",
+  "last_source_hash": "245f2133b4a0e4ed48fe9501802b5ef0d8e5662a29bc1deefe9e9c0554928d06",
+  "losses": 3,
   "market": "LQ45",
   "max_observed_drawdown_pct": 1.04544,
   "no_automatic_champion_or_strategy_promotion": true,
   "observed_last_session_symbol_count": 45,
   "open_positions": [
-    {
-      "entry_date": "2026-11-26",
-      "entry_fee": "3648.64",
-      "gross_cost": "2436078.64",
-      "id": "c4689df3f1e7c3c6a1",
-      "modeled_fill_price": "1621.62",
-      "session_index": 6,
-      "strategy": "BREAKOUT20",
-      "symbol": "UNVR.JK",
-      "units": 1500
-    },
-    {
-      "entry_date": "2026-11-26",
-      "entry_fee": "725.22",
-      "gross_cost": "484208.22",
-      "id": "3177e2eb834c597422",
-      "modeled_fill_price": "805.80",
-      "session_index": 6,
-      "strategy": "LOWVOL_MOM",
-      "symbol": "KLBF.JK",
-      "units": 600
-    },
     {
       "entry_date": "2026-12-02",
       "entry_fee": "3745.94",
@@ -98,10 +104,52 @@
       "strategy": "MOMENTUM60",
       "symbol": "PWON.JK",
       "units": 7700
+    },
+    {
+      "entry_date": "2026-12-04",
+      "entry_fee": "3378.38",
+      "gross_cost": "2255628.38",
+      "id": "55bbc8d090c0b3a16b",
+      "modeled_fill_price": "5630.62",
+      "session_index": 11,
+      "strategy": "LOWVOL_MOM",
+      "symbol": "ASII.JK",
+      "units": 400
+    },
+    {
+      "entry_date": "2026-12-04",
+      "entry_fee": "2601.35",
+      "gross_cost": "1736833.85",
+      "id": "2a2cfc2f279b1017af",
+      "modeled_fill_price": "17342.32",
+      "session_index": 11,
+      "strategy": "BREAKOUT20",
+      "symbol": "GGRM.JK",
+      "units": 100
     }
   ],
   "paper_only": true,
   "per_strategy": {
+    "BREAKOUT20": {
+      "avg_closed_return_pct": 2.77634,
+      "closed_pnl": "67633.89",
+      "closed_positions": 1,
+      "exploratory_not_statistically_independent": true,
+      "losses": 0,
+      "profit_factor": null,
+      "win_rate_pct": 100.0,
+      "wins": 1
+    },
+    "LOWVOL_MOM": {
+      "avg_closed_return_pct": -1.8332,
+      "closed_pnl": "-8876.53",
+      "closed_positions": 1,
+      "exploratory_not_statistically_independent": true,
+      "losses": 1,
+      "profit_factor": 0.0,
+      "win_rate_pct": 0.0,
+      "wins": 0
+    },
     "MOMENTUM60": {
       "avg_closed_return_pct": -0.5984,
       "closed_pnl": "-13197.80",
@@ -123,13 +171,22 @@
       "wins": 1
     }
   },
-  "profit_factor": 0.85935,
+  "profit_factor": 1.78566,
   "real_orders": 0,
-  "roi_pct": 0.03993,
+  "roi_pct": 0.47227,
   "schema": "dual-equity-two-cash-wallet-eod-paper-v1",
-  "simulated_equity": "10003992.77",
+  "simulated_equity": "10047226.51",
   "unsettled_dividend_receivables": [],
-  "unsettled_receivables": [],
-  "win_rate": 33.3333,
-  "wins": 1
+  "unsettled_receivables": [
+    {
+      "amount": "2503712.53",
+      "available_after_session_idx": 14
+    },
+    {
+      "amount": "475331.69",
+      "available_after_session_idx": 14
+    }
+  ],
+  "win_rate": 40.0,
+  "wins": 2
 }
