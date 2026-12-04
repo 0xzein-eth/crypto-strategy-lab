@@ -271,6 +271,27 @@ class GuardianTests(unittest.TestCase):
                 self.assertEqual(result["status"], "IN_FLIGHT")
                 self.assertEqual(len(api.calls), 2)
 
+    def test_active_job_runtime_excludes_time_waiting_for_hosted_runner(self):
+        queued_for_hours = run(300, "in_progress")
+        queued_for_hours["run_started_at"] = timestamp(30)
+        api = FakeApi(report(50), [queued_for_hours])
+        state = guard.execute("0xzein-eth/crypto-strategy-lab", api, NOW,
+                              allow_dispatch=True)
+        self.assertEqual(state["status"], "IN_FLIGHT")
+        self.assertEqual(state["pending_age_minutes"], 30)
+        self.assertEqual(state["workflow_created_age_minutes"], 300)
+        self.assertEqual(state["workflow_elapsed_basis"], "run_started_at")
+        self.assertFalse(state["recovery_requested"])
+
+    def test_active_job_is_stuck_only_after_runtime_threshold(self):
+        actually_running_too_long = run(400, "in_progress")
+        actually_running_too_long["run_started_at"] = timestamp(235)
+        api = FakeApi(report(255), [actually_running_too_long])
+        with self.assertRaisesRegex(RuntimeError, "STUCK_RUN"):
+            guard.execute("0xzein-eth/crypto-strategy-lab", api, NOW,
+                          allow_dispatch=True)
+        self.assertEqual(len(api.calls), 2)
+
     def test_stuck_active_job_is_detected_not_duplicated(self):
         api = FakeApi(report(255), [run(235, "in_progress")])
         with self.assertRaisesRegex(RuntimeError, "STUCK_RUN"):
