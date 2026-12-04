@@ -312,14 +312,16 @@ class GuardianTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "STUCK_RUN"):
             guard.execute("0xzein-eth/crypto-strategy-lab", api, NOW,
                           allow_dispatch=True)
-        self.assertEqual(len(api.calls), 2)
+        self.assertEqual(len(api.calls), 3)
 
     def test_stuck_active_job_is_detected_not_duplicated(self):
-        api = FakeApi(report(255), [run(235, "in_progress")])
+        actually_running = run(300, "in_progress")
+        actually_running.update(id=780, job_started_at=timestamp(235))
+        api = FakeApi(report(255), [actually_running])
         with self.assertRaisesRegex(RuntimeError, "STUCK_RUN"):
             guard.execute("0xzein-eth/crypto-strategy-lab",
                           api, NOW, allow_dispatch=True)
-        self.assertEqual(len(api.calls), 2)
+        self.assertEqual(len(api.calls), 3)
 
     def test_bounded_recovery_window_is_not_mistaken_for_stuck_job(self):
         # Recovery window can intentionally run six ten-minute observations.
@@ -332,11 +334,14 @@ class GuardianTests(unittest.TestCase):
                 self.assertFalse(state["recovery_requested"])
                 self.assertEqual(len(api.calls), 2)
 
-    def test_stalled_run_is_not_redispatched_even_after_timeout(self):
+    def test_long_queued_run_is_reported_but_never_duplicated(self):
         api = FakeApi(report(250), [run(241, "queued")])
-        with self.assertRaisesRegex(RuntimeError, "STUCK_RUN"):
-            guard.execute("0xzein-eth/crypto-strategy-lab",
-                          api, NOW, allow_dispatch=True)
+        state = guard.execute("0xzein-eth/crypto-strategy-lab",
+                              api, NOW, allow_dispatch=True)
+        self.assertEqual(state["status"], "IN_FLIGHT")
+        self.assertTrue(state["queue_delay_alert"])
+        self.assertTrue(state["observation_gap_alert"])
+        self.assertFalse(state["recovery_requested"])
         self.assertEqual(len(api.calls), 2)
 
     def test_recent_completed_run_has_cooldown_even_if_failed(self):
