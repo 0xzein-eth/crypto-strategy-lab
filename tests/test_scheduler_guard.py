@@ -201,7 +201,13 @@ class GuardianTests(unittest.TestCase):
                 state=guard.execute("0xzein-eth/crypto-strategy-lab",api,NOW,
                                     allow_dispatch=True,handoff_run_id=ident)
                 self.assertFalse(state["recovery_requested"])
-                self.assertEqual(len(api.calls),2)
+                # Active runs require one authoritative Jobs API lookup to
+                # distinguish runner execution from concurrency-queue delay.
+                expected_calls = 3 if any(
+                    item.get("status") == "in_progress" and
+                    item.get("head_branch") == "main" and
+                    isinstance(item.get("id"), int) for item in runs) else 2
+                self.assertEqual(len(api.calls), expected_calls)
 
     def test_handoff_second_read_blocks_new_queued_runner(self):
         original=report(7)
