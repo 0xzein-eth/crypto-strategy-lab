@@ -915,7 +915,7 @@ def summarize(records, moment):
         peak = max(peak, balance)
         max_dd = max(max_dd, peak - balance)
     stress_rows=[r for r in closed if "stress_net_pnl_usd" in r]
-    adaptive = learner.analysis(records)
+    adaptive = learner.analysis(records, include_cells=True)
     sample = lambda arr: {
         "n": len(arr),
         "net_R": round(sum(r["normalized_R"] for r in arr), 5),
