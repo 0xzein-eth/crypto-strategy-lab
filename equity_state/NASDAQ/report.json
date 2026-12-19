@@ -1,7 +1,7 @@
 {
   "benchmark_index_only_nontradable": "^NDX",
-  "closed_pnl": "-150.03",
-  "closed_trades": 8,
+  "closed_pnl": "-115.75",
+  "closed_trades": 9,
   "closed_trades_detail": [
     {
       "closed_at_eod": "2026-12-03",
@@ -114,6 +114,20 @@
       "strategy": "RSI_REVERT",
       "symbol": "MSFT",
       "units": 5
+    },
+    {
+      "closed_at_eod": "2026-12-18",
+      "exit_observed_after_daily_bar": true,
+      "id": "b1329c53437309504f",
+      "modeled_entry_fee": "1.61",
+      "modeled_exit_fee": "1.65",
+      "net_pnl": "34.28",
+      "net_return_pct": 2.122816388928222,
+      "not_actual_broker_fill": true,
+      "opened_at_eod": "2026-12-11",
+      "strategy": "RSI_RECOVERY35",
+      "symbol": "PEP",
+      "units": 12
     }
   ],
   "corporate_action_cash_dividends_not_accrued": true,
@@ -122,31 +136,20 @@
   "currency": "USD",
   "currency_conversion_performed": false,
   "denials": {},
-  "eligible_signal_proposals_observed": 33,
+  "eligible_signal_proposals_observed": 52,
   "fixed_hold_trading_sessions": 5,
   "frozen_universe_target_count": 25,
   "future_open_fills_are_retrospective_hypotheticals": true,
-  "genuine_complete_sessions": 17,
+  "genuine_complete_sessions": 18,
   "initial_capital": "10000.00",
-  "last_market_session": "2026-12-17",
-  "last_source_hash": "8a69d7f8a641cae07fd7ef6768306b43b06d40a5eead59e478d5d548c557f52f",
+  "last_market_session": "2026-12-18",
+  "last_source_hash": "76d1d5c8867e16553c3782dd6cae0d1462c4a522ff17b9cbc3b49dc05cbdb9d8",
   "losses": 6,
   "market": "NASDAQ",
   "max_observed_drawdown_pct": 3.41825,
   "no_automatic_champion_or_strategy_promotion": true,
   "observed_last_session_symbol_count": 25,
   "open_positions": [
-    {
-      "entry_date": "2026-12-11",
-      "entry_fee": "1.61",
-      "gross_cost": "1614.70",
-      "id": "b1329c53437309504f",
-      "modeled_fill_price": "134.42",
-      "session_index": 12,
-      "strategy": "RSI_RECOVERY35",
-      "symbol": "PEP",
-      "units": 12
-    },
     {
       "entry_date": "2026-12-17",
       "entry_fee": "2.32",
@@ -168,6 +171,17 @@
       "strategy": "BOLLINGER_REENTRY20",
       "symbol": "ADBE",
       "units": 6
+    },
+    {
+      "entry_date": "2026-12-18",
+      "entry_fee": "0.11",
+      "gross_cost": "108.82",
+      "id": "317eb4ccbc4c009dba",
+      "modeled_fill_price": "54.35",
+      "session_index": 17,
+      "strategy": "RSI_REVERT",
+      "symbol": "PYPL",
+      "units": 2
     }
   ],
   "paper_only": true,
@@ -202,6 +216,16 @@
       "win_rate_pct": 50.0,
       "wins": 1
     },
+    "RSI_RECOVERY35": {
+      "avg_closed_return_pct": 2.12282,
+      "closed_pnl": "34.28",
+      "closed_positions": 1,
+      "exploratory_not_statistically_independent": true,
+      "losses": 0,
+      "profit_factor": null,
+      "win_rate_pct": 100.0,
+      "wins": 1
+    },
     "RSI_REVERT": {
       "avg_closed_return_pct": -11.66856,
       "closed_pnl": "-412.33",
@@ -233,11 +257,11 @@
       "wins": 0
     }
   },
-  "profit_factor": 0.69567,
+  "profit_factor": 0.76521,
   "real_orders": 0,
-  "roi_pct": -1.2132,
+  "roi_pct": -0.6074,
   "schema": "dual-equity-two-cash-wallet-eod-paper-v1",
-  "simulated_equity": "9878.68",
+  "simulated_equity": "9939.26",
   "unsettled_dividend_receivables": [
     {
       "amount": "2.10",
@@ -269,8 +293,12 @@
     {
       "amount": "2152.14",
       "available_after_session_idx": 18
+    },
+    {
+      "amount": "1648.98",
+      "available_after_session_idx": 19
     }
   ],
-  "win_rate": 25.0,
-  "wins": 2
+  "win_rate": 33.3333,
+  "wins": 3
 }
