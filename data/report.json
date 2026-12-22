@@ -530,7 +530,7 @@
     "max_opens_per_symbol_per_15m_signal_slot": 1
   },
   "closed": 106774,
-  "closed_this_run": 20,
+  "closed_this_run": 0,
   "cohort_diagnostics": {
     "by_source_provenance": {
       "confirmed_15m_candle": {
@@ -2895,15 +2895,15 @@
       "BR-v3": 0,
       "BRREG-v1": 0,
       "COMPBR-v1": 0,
-      "CROSS-v1": 121,
+      "CROSS-v1": 120,
       "DC-v1": 0,
       "EFFTREND-v1": 0,
       "FB-v3": 313,
       "IBREAK-v1": 0,
       "IMPULSE-v1": 702,
       "LS-v3": 704,
-      "MR-v3": 679,
-      "RANGE-v1": 286,
+      "MR-v3": 675,
+      "RANGE-v1": 285,
       "RSI-v1": 962,
       "RSIREC-v1": 285,
       "RSITREND-v1": 0,
@@ -3344,7 +3344,7 @@
     "minimum_training_days": 7,
     "note": "Correlated trades/2-day trends do not prove edge; funding, slippage and margin not actual fills",
     "temporal_maturity": {
-      "as_of_utc": "2026-12-22T23:36:42.568688+00:00",
+      "as_of_utc": "2026-12-22T23:46:42.851273+00:00",
       "by_strategy": {
         "ATRCHAN-v1": {
           "additional_bidirectional_regime_days_needed": 0,
@@ -17159,7 +17159,7 @@
       }
     },
     "evaluation_next_24_hours": 515,
-    "evaluation_next_hour": 82,
+    "evaluation_next_hour": 86,
     "exit_policy": "first fresh same-venue observed ticker at/after due time; NO stop-loss or take-profit",
     "exposure_note": "Sum of overlapping virtual research notionals; NOT deployable capital or portfolio equity.",
     "horizon_hours": {
@@ -19412,8 +19412,8 @@
       "okx-swap"
     ],
     "unavailable_symbol_source_requests": 0,
-    "validated_perpetual_quotes": 17,
-    "validated_real_public_quotes": 17,
+    "validated_perpetual_quotes": 1,
+    "validated_real_public_quotes": 1,
     "validated_spot_proxy_quotes": 0
   },
   "losses": 57102,
@@ -19423,28 +19423,30 @@
   "net_expectancy_R": -0.07838,
   "net_pnl_usd": -1255399.29,
   "observation_heartbeat": {
-    "attempted_symbols": [],
-    "attested_by_real_quote": false,
-    "instrument": null,
+    "attempted_symbols": [
+      "BTC"
+    ],
+    "attested_by_real_quote": true,
+    "instrument": "BTC-USDT-SWAP",
     "note": "Only a validated actual-time public quote can attest idle ticks; never fabricates an OPEN/CLOSE.",
-    "observed_at": null,
-    "provider": null
+    "observed_at": "2026-12-22T23:47:03.070000Z",
+    "provider": "okx-swap"
   },
   "open": 515,
   "opportunity_history": {
     "append_only": true,
     "daily_shards": 30,
-    "head_sha256": "f0685147c111476d40037d2fcace286b8a559650720aaa29a7d951cb0c192b99",
+    "head_sha256": "37dd1525774f8e767f5fac575633f6acbca644374442f308ebdd7db18e597b72",
     "individual_opportunities_not_reconstructed": true,
     "legacy_file_compressed": true,
     "legacy_file_frozen": true,
     "path": "data/opportunity_history/2026-12-22.jsonl",
-    "rows": 6847,
+    "rows": 6848,
     "version": "opportunity-history-hash-chain-v2-daily-shards"
   },
   "pending": 0,
   "profit_factor": 0.8618,
-  "provider_observations": 17,
+  "provider_observations": 1,
   "scheduling_diagnostics": {
     "allowed_new_entry_horizons_hours": [
       1,
@@ -19473,7 +19475,6 @@
     "note": "GitHub Actions cron is best-effort; late exits remain excluded from evidence",
     "prior_observation_gap_minutes": 10.005,
     "recent_observation_gaps_minutes": [
-      10.007,
       10.007,
       10.007,
       10.006,
@@ -19544,6 +19545,7 @@
       10.004,
       10.004,
       4.154,
+      10.005,
       10.005
     ],
     "recent_observed_intervals": 72,
@@ -20602,7 +20604,7 @@
       "net_R": -24.14146
     }
   },
-  "timestamp": "2026-12-22T23:36:42.568688Z",
+  "timestamp": "2026-12-22T23:46:42.851273Z",
   "total_round_trip_fees_usd": 1067740.0,
   "universe_size": 48,
   "universe_version": "2026-10-16-v3",
