@@ -1,7 +1,7 @@
 {
   "benchmark_index_only_nontradable": "^NDX",
-  "closed_pnl": "-115.75",
-  "closed_trades": 9,
+  "closed_pnl": "46.51",
+  "closed_trades": 11,
   "closed_trades_detail": [
     {
       "closed_at_eod": "2026-12-03",
@@ -128,6 +128,34 @@
       "strategy": "RSI_RECOVERY35",
       "symbol": "PEP",
       "units": 12
+    },
+    {
+      "closed_at_eod": "2026-12-28",
+      "exit_observed_after_daily_bar": true,
+      "id": "efbb9b1890b11aa58d",
+      "modeled_entry_fee": "2.32",
+      "modeled_exit_fee": "2.46",
+      "net_pnl": "127.70",
+      "net_return_pct": 5.491274047058837,
+      "not_actual_broker_fill": true,
+      "opened_at_eod": "2026-12-17",
+      "strategy": "RSI_REVERT",
+      "symbol": "GILD",
+      "units": 15
+    },
+    {
+      "closed_at_eod": "2026-12-28",
+      "exit_observed_after_daily_bar": true,
+      "id": "d1cc11638585b2d7bc",
+      "modeled_entry_fee": "1.21",
+      "modeled_exit_fee": "1.25",
+      "net_pnl": "34.56",
+      "net_return_pct": 2.853960151924995,
+      "not_actual_broker_fill": true,
+      "opened_at_eod": "2026-12-17",
+      "strategy": "BOLLINGER_REENTRY20",
+      "symbol": "ADBE",
+      "units": 6
     }
   ],
   "corporate_action_cash_dividends_not_accrued": true,
@@ -140,38 +168,16 @@
   "fixed_hold_trading_sessions": 5,
   "frozen_universe_target_count": 25,
   "future_open_fills_are_retrospective_hypotheticals": true,
-  "genuine_complete_sessions": 21,
+  "genuine_complete_sessions": 22,
   "initial_capital": "10000.00",
-  "last_market_session": "2026-12-24",
-  "last_source_hash": "0c7d46d1acdf0630ff296c1d36952643a9e0ffc7b45ac19e301b08e70a68ebf4",
+  "last_market_session": "2026-12-28",
+  "last_source_hash": "043cd68f961b3c42d3c104ff6c5f2fd2518b5da3a8fef5fdc549b5eb2bdb8ecc",
   "losses": 6,
   "market": "NASDAQ",
   "max_observed_drawdown_pct": 3.41825,
   "no_automatic_champion_or_strategy_promotion": true,
   "observed_last_session_symbol_count": 25,
   "open_positions": [
-    {
-      "entry_date": "2026-12-17",
-      "entry_fee": "2.32",
-      "gross_cost": "2325.44",
-      "id": "efbb9b1890b11aa58d",
-      "modeled_fill_price": "154.87",
-      "session_index": 16,
-      "strategy": "RSI_REVERT",
-      "symbol": "GILD",
-      "units": 15
-    },
-    {
-      "entry_date": "2026-12-17",
-      "entry_fee": "1.21",
-      "gross_cost": "1211.12",
-      "id": "d1cc11638585b2d7bc",
-      "modeled_fill_price": "201.65",
-      "session_index": 16,
-      "strategy": "BOLLINGER_REENTRY20",
-      "symbol": "ADBE",
-      "units": 6
-    },
     {
       "entry_date": "2026-12-18",
       "entry_fee": "0.11",
@@ -186,6 +192,16 @@
   ],
   "paper_only": true,
   "per_strategy": {
+    "BOLLINGER_REENTRY20": {
+      "avg_closed_return_pct": 2.85396,
+      "closed_pnl": "34.56",
+      "closed_positions": 1,
+      "exploratory_not_statistically_independent": true,
+      "losses": 0,
+      "profit_factor": null,
+      "win_rate_pct": 100.0,
+      "wins": 1
+    },
     "BREAKOUT20": {
       "avg_closed_return_pct": 1.6846,
       "closed_pnl": "40.34",
@@ -227,14 +243,14 @@
       "wins": 1
     },
     "RSI_REVERT": {
-      "avg_closed_return_pct": -11.66856,
-      "closed_pnl": "-412.33",
-      "closed_positions": 2,
+      "avg_closed_return_pct": -5.94862,
+      "closed_pnl": "-284.63",
+      "closed_positions": 3,
       "exploratory_not_statistically_independent": true,
       "losses": 2,
-      "profit_factor": 0.0,
-      "win_rate_pct": 0.0,
-      "wins": 0
+      "profit_factor": 0.3097,
+      "win_rate_pct": 33.3333,
+      "wins": 1
     },
     "TREND20_60": {
       "avg_closed_return_pct": -1.61654,
@@ -257,11 +273,11 @@
       "wins": 0
     }
   },
-  "profit_factor": 0.76521,
+  "profit_factor": 1.09434,
   "real_orders": 0,
-  "roi_pct": 0.6954,
+  "roi_pct": 0.656,
   "schema": "dual-equity-two-cash-wallet-eod-paper-v1",
-  "simulated_equity": "10069.54",
+  "simulated_equity": "10065.60",
   "unsettled_dividend_receivables": [
     {
       "amount": "2.10",
@@ -285,7 +301,16 @@
       "symbol": "PYPL"
     }
   ],
-  "unsettled_receivables": [],
-  "win_rate": 33.3333,
-  "wins": 3
+  "unsettled_receivables": [
+    {
+      "amount": "2453.14",
+      "available_after_session_idx": 23
+    },
+    {
+      "amount": "1245.68",
+      "available_after_session_idx": 23
+    }
+  ],
+  "win_rate": 45.4545,
+  "wins": 5
 }
