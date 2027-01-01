@@ -124,11 +124,11 @@
       "CROSS-v1": {
         "allocation_train_only": false,
         "beats_control_train": false,
-        "holdout_cluster_lcb_R": -0.567142,
+        "holdout_cluster_lcb_R": -0.551131,
         "holdout_days": 14,
-        "holdout_n": 184,
-        "holdout_net_R": -78.89565,
-        "n": 1198,
+        "holdout_n": 185,
+        "holdout_net_R": -77.46557,
+        "n": 1199,
         "preferential": false,
         "stage": "collect",
         "train_cluster_lcb_R": -0.202225,
@@ -141,18 +141,18 @@
       "CTRL-v1": {
         "allocation_train_only": false,
         "beats_control_train": false,
-        "holdout_cluster_lcb_R": -0.129024,
+        "holdout_cluster_lcb_R": -0.129351,
         "holdout_days": 14,
-        "holdout_n": 3936,
-        "holdout_net_R": -332.87804,
-        "n": 24697,
+        "holdout_n": 3938,
+        "holdout_net_R": -336.66402,
+        "n": 24700,
         "preferential": false,
         "stage": "collect",
-        "train_cluster_lcb_R": -0.163849,
-        "train_cluster_ucb_R": -0.10616,
+        "train_cluster_lcb_R": -0.163794,
+        "train_cluster_ucb_R": -0.1061,
         "train_days": 72,
-        "train_n": 20761,
-        "train_net_R": -2734.51303,
+        "train_n": 20762,
+        "train_net_R": -2733.47402,
         "underperformer_train_only": false
       },
       "DC-v1": {
@@ -260,18 +260,18 @@
       "MR-proxy-v1": {
         "allocation_train_only": false,
         "beats_control_train": true,
-        "holdout_cluster_lcb_R": -0.436435,
+        "holdout_cluster_lcb_R": -0.435785,
         "holdout_days": 14,
-        "holdout_n": 3445,
-        "holdout_net_R": -974.76429,
-        "n": 22550,
+        "holdout_n": 3446,
+        "holdout_net_R": -973.58253,
+        "n": 22552,
         "preferential": false,
         "stage": "collect",
-        "train_cluster_lcb_R": -0.10811,
-        "train_cluster_ucb_R": 0.038627,
+        "train_cluster_lcb_R": -0.108104,
+        "train_cluster_ucb_R": 0.038637,
         "train_days": 72,
-        "train_n": 19105,
-        "train_net_R": -1592.71785,
+        "train_n": 19106,
+        "train_net_R": -1592.12894,
         "underperformer_train_only": false
       },
       "MR-v3": {
@@ -281,14 +281,14 @@
         "holdout_days": 14,
         "holdout_n": 875,
         "holdout_net_R": -216.33862,
-        "n": 5057,
+        "n": 5058,
         "preferential": false,
         "stage": "collect",
-        "train_cluster_lcb_R": -0.090893,
-        "train_cluster_ucb_R": 0.092813,
+        "train_cluster_lcb_R": -0.090557,
+        "train_cluster_ucb_R": 0.093035,
         "train_days": 72,
-        "train_n": 4182,
-        "train_net_R": -102.97587,
+        "train_n": 4183,
+        "train_net_R": -102.06852,
         "underperformer_train_only": false
       },
       "RANGE-v1": {
@@ -311,11 +311,11 @@
       "RSI-v1": {
         "allocation_train_only": false,
         "beats_control_train": true,
-        "holdout_cluster_lcb_R": -0.373491,
+        "holdout_cluster_lcb_R": -0.374975,
         "holdout_days": 14,
-        "holdout_n": 1302,
-        "holdout_net_R": -168.76662,
-        "n": 6767,
+        "holdout_n": 1303,
+        "holdout_net_R": -168.59085,
+        "n": 6768,
         "preferential": false,
         "stage": "collect",
         "train_cluster_lcb_R": -0.159244,
@@ -497,7 +497,7 @@
       }
     },
     "champion": null,
-    "eligible_closed": 106888,
+    "eligible_closed": 106896,
     "eligible_days": 86,
     "method": "v5-e0b1c674; training-only allocation; 20% day monitoring withheld from selection; clustered daily lower bound",
     "provisional_leaders": [],
@@ -521,7 +521,7 @@
     "underperformer_policy": "reversible quarantine from NEW entries at >=50 eligible training closes and >=7 training UTC days, clipped daily upper bound < -0.05R, training mean >0.05R worse than matched CTRL; CTRL remains; historical records immutable; monitoring excluded",
     "warning": "No strategy has demonstrated a reliable tradable edge. Training-only allocations never access monitoring results. Historical monitoring was previously inspected, so it is not an untouched final holdout. Selection remains observational, multi-tested and correlated."
   },
-  "added": 20,
+  "added": 3,
   "blocked_market_providers": {
     "binance-futures": 451,
     "bybit-linear": 403
@@ -533,29 +533,29 @@
     "max_open_per_symbol": 50,
     "max_opens_per_symbol_per_15m_signal_slot": 1
   },
-  "closed": 118771,
-  "closed_this_run": 2,
+  "closed": 118779,
+  "closed_this_run": 8,
   "cohort_diagnostics": {
     "by_source_provenance": {
       "confirmed_15m_candle": {
-        "fees_usd": 515390.0,
-        "gross_before_fee_usd": -62429.35,
-        "mean_net_usd_per_hypothesis": -11.2113,
-        "n": 51539,
-        "net_fee_only_usd": -577819.35,
+        "fees_usd": 515420.0,
+        "gross_before_fee_usd": -61984.28,
+        "mean_net_usd_per_hypothesis": -11.2026,
+        "n": 51542,
+        "net_fee_only_usd": -577404.28,
         "observed_distinct_utc_entry_days": 86,
-        "stress_model_covered": 51537,
-        "stress_model_net_usd": -1119379.41
+        "stress_model_covered": 51540,
+        "stress_model_net_usd": -1119002.43
       },
       "direction_proxy_or_neutral_control": {
-        "fees_usd": 553490.0,
-        "gross_before_fee_usd": 54880.12,
-        "mean_net_usd_per_hypothesis": -9.0085,
-        "n": 55349,
-        "net_fee_only_usd": -498609.88,
+        "fees_usd": 553540.0,
+        "gross_before_fee_usd": 54852.99,
+        "mean_net_usd_per_hypothesis": -9.0091,
+        "n": 55354,
+        "net_fee_only_usd": -498687.01,
         "observed_distinct_utc_entry_days": 86,
-        "stress_model_covered": 55344,
-        "stress_model_net_usd": -1087267.46
+        "stress_model_covered": 55349,
+        "stress_model_net_usd": -1087413.91
       }
     },
     "by_strategy_horizon_provenance": [
@@ -1145,17 +1145,17 @@
         "stress_model_net_usd": -4043.73
       },
       {
-        "fees_usd": 2020.0,
-        "gross_before_fee_usd": -6019.68,
+        "fees_usd": 2030.0,
+        "gross_before_fee_usd": -5785.42,
         "horizon_hours": 8,
-        "mean_net_usd_per_hypothesis": -39.8004,
-        "n": 202,
-        "net_fee_only_usd": -8039.68,
-        "observed_distinct_utc_entry_days": 66,
+        "mean_net_usd_per_hypothesis": -38.4996,
+        "n": 203,
+        "net_fee_only_usd": -7815.42,
+        "observed_distinct_utc_entry_days": 67,
         "signal_provenance": "confirmed_15m_candle",
         "strategy": "CROSS-v1",
-        "stress_model_covered": 202,
-        "stress_model_net_usd": -10152.92
+        "stress_model_covered": 203,
+        "stress_model_net_usd": -9938.41
       },
       {
         "fees_usd": 2090.0,
@@ -1223,43 +1223,43 @@
         "stress_model_net_usd": -63819.36
       },
       {
-        "fees_usd": 31560.0,
-        "gross_before_fee_usd": -6601.45,
+        "fees_usd": 31570.0,
+        "gross_before_fee_usd": -6224.42,
         "horizon_hours": 8,
-        "mean_net_usd_per_hypothesis": -12.0917,
-        "n": 3156,
-        "net_fee_only_usd": -38161.45,
+        "mean_net_usd_per_hypothesis": -11.9716,
+        "n": 3157,
+        "net_fee_only_usd": -37794.42,
         "observed_distinct_utc_entry_days": 84,
         "signal_provenance": "direction_proxy_or_neutral_control",
         "strategy": "CTRL-v1",
-        "stress_model_covered": 3156,
-        "stress_model_net_usd": -71781.02
+        "stress_model_covered": 3157,
+        "stress_model_net_usd": -71425.96
       },
       {
-        "fees_usd": 27160.0,
-        "gross_before_fee_usd": -1893.97,
+        "fees_usd": 27170.0,
+        "gross_before_fee_usd": -2789.77,
         "horizon_hours": 12,
-        "mean_net_usd_per_hypothesis": -10.6973,
-        "n": 2716,
-        "net_fee_only_usd": -29053.97,
-        "observed_distinct_utc_entry_days": 83,
+        "mean_net_usd_per_hypothesis": -11.0268,
+        "n": 2717,
+        "net_fee_only_usd": -29959.77,
+        "observed_distinct_utc_entry_days": 84,
         "signal_provenance": "direction_proxy_or_neutral_control",
         "strategy": "CTRL-v1",
-        "stress_model_covered": 2716,
-        "stress_model_net_usd": -58037.64
+        "stress_model_covered": 2717,
+        "stress_model_net_usd": -58960.59
       },
       {
-        "fees_usd": 19860.0,
-        "gross_before_fee_usd": 9924.93,
+        "fees_usd": 19870.0,
+        "gross_before_fee_usd": 10105.21,
         "horizon_hours": 24,
-        "mean_net_usd_per_hypothesis": -5.0026,
-        "n": 1986,
-        "net_fee_only_usd": -9935.07,
+        "mean_net_usd_per_hypothesis": -4.9143,
+        "n": 1987,
+        "net_fee_only_usd": -9764.79,
         "observed_distinct_utc_entry_days": 85,
         "signal_provenance": "direction_proxy_or_neutral_control",
         "strategy": "CTRL-v1",
-        "stress_model_covered": 1986,
-        "stress_model_net_usd": -31111.3
+        "stress_model_covered": 1987,
+        "stress_model_net_usd": -30955.45
       },
       {
         "fees_usd": 1640.0,
@@ -1769,17 +1769,17 @@
         "stress_model_net_usd": -73945.28
       },
       {
-        "fees_usd": 33190.0,
-        "gross_before_fee_usd": 3048.89,
+        "fees_usd": 33200.0,
+        "gross_before_fee_usd": 3245.93,
         "horizon_hours": 8,
-        "mean_net_usd_per_hypothesis": -9.0814,
-        "n": 3319,
-        "net_fee_only_usd": -30141.11,
-        "observed_distinct_utc_entry_days": 83,
+        "mean_net_usd_per_hypothesis": -9.0223,
+        "n": 3320,
+        "net_fee_only_usd": -29954.07,
+        "observed_distinct_utc_entry_days": 84,
         "signal_provenance": "direction_proxy_or_neutral_control",
         "strategy": "MR-proxy-v1",
-        "stress_model_covered": 3319,
-        "stress_model_net_usd": -66043.15
+        "stress_model_covered": 3320,
+        "stress_model_net_usd": -65865.89
       },
       {
         "fees_usd": 27970.0,
@@ -1795,17 +1795,17 @@
         "stress_model_net_usd": -1467.74
       },
       {
-        "fees_usd": 20400.0,
-        "gross_before_fee_usd": 43323.0,
+        "fees_usd": 20410.0,
+        "gross_before_fee_usd": 43437.31,
         "horizon_hours": 24,
-        "mean_net_usd_per_hypothesis": 11.2368,
-        "n": 2040,
-        "net_fee_only_usd": 22923.0,
+        "mean_net_usd_per_hypothesis": 11.2824,
+        "n": 2041,
+        "net_fee_only_usd": 23027.31,
         "observed_distinct_utc_entry_days": 84,
         "signal_provenance": "direction_proxy_or_neutral_control",
         "strategy": "MR-proxy-v1",
-        "stress_model_covered": 2040,
-        "stress_model_net_usd": 931.54
+        "stress_model_covered": 2041,
+        "stress_model_net_usd": 1019.87
       },
       {
         "fees_usd": 10050.0,
@@ -1873,17 +1873,17 @@
         "stress_model_net_usd": 19498.34
       },
       {
-        "fees_usd": 7880.0,
-        "gross_before_fee_usd": 30174.03,
+        "fees_usd": 7890.0,
+        "gross_before_fee_usd": 30339.87,
         "horizon_hours": 24,
-        "mean_net_usd_per_hypothesis": 28.2919,
-        "n": 788,
-        "net_fee_only_usd": 22294.03,
+        "mean_net_usd_per_hypothesis": 28.4536,
+        "n": 789,
+        "net_fee_only_usd": 22449.87,
         "observed_distinct_utc_entry_days": 83,
         "signal_provenance": "confirmed_15m_candle",
         "strategy": "MR-v3",
-        "stress_model_covered": 788,
-        "stress_model_net_usd": 13835.05
+        "stress_model_covered": 789,
+        "stress_model_net_usd": 13971.15
       },
       {
         "fees_usd": 4970.0,
@@ -1964,17 +1964,17 @@
         "stress_model_net_usd": 6934.6
       },
       {
-        "fees_usd": 15690.0,
-        "gross_before_fee_usd": 11471.84,
+        "fees_usd": 15700.0,
+        "gross_before_fee_usd": 11516.82,
         "horizon_hours": 1,
-        "mean_net_usd_per_hypothesis": -2.6884,
-        "n": 1569,
-        "net_fee_only_usd": -4218.16,
+        "mean_net_usd_per_hypothesis": -2.6644,
+        "n": 1570,
+        "net_fee_only_usd": -4183.18,
         "observed_distinct_utc_entry_days": 74,
         "signal_provenance": "confirmed_15m_candle",
         "strategy": "RSI-v1",
-        "stress_model_covered": 1569,
-        "stress_model_net_usd": -21222.35
+        "stress_model_covered": 1570,
+        "stress_model_net_usd": -21195.98
       },
       {
         "fees_usd": 12910.0,
@@ -2823,21 +2823,21 @@
       }
     ],
     "closed_partition": {
-      "all_closed": 118771,
-      "eligible_confirmed_15m_candle": 51539,
-      "eligible_direction_proxy_or_neutral_control": 55349,
-      "eligible_timely_perpetual_closed": 106888,
+      "all_closed": 118779,
+      "eligible_confirmed_15m_candle": 51542,
+      "eligible_direction_proxy_or_neutral_control": 55354,
+      "eligible_timely_perpetual_closed": 106896,
       "late_perpetual_closed": 11728,
       "non_perpetual_closed": 155
     },
     "eligible_cost_reconciliation": {
-      "fees_usd": 1068880.0,
-      "gross_before_fee_usd": -7549.23,
-      "mean_net_usd_per_hypothesis": -10.0706,
-      "n": 106888,
-      "net_fee_only_usd": -1076429.23,
-      "stress_model_covered": 106881,
-      "stress_model_net_usd": -2206646.87
+      "fees_usd": 1068960.0,
+      "gross_before_fee_usd": -7131.29,
+      "mean_net_usd_per_hypothesis": -10.0667,
+      "n": 106896,
+      "net_fee_only_usd": -1076091.29,
+      "stress_model_covered": 106889,
+      "stress_model_net_usd": -2206416.34
     },
     "not_a_funded_wallet": true,
     "not_independent_trials": true,
@@ -2848,80 +2848,74 @@
     "unknown_unverified_advanced_not_promoted": true,
     "version": "immutable-v8-cohort-provenance-and-cost-v1"
   },
-  "created": 119062,
+  "created": 119065,
   "economic_reconciliation": {
     "cumulative_drawdown_not_investable_account_drawdown": true,
     "fee_only_break_even_pct_per_entry": 0.1,
-    "gross_before_fee_price_pnl_usd": -55035.22,
+    "gross_before_fee_price_pnl_usd": -54617.28,
     "maker_fee_counterfactual": {
       "assumed_maker_fee_pct_per_side": 0.01,
       "break_even_round_trip_fee_pct": 0.02,
       "maker_fill_assumed_not_verified": true,
-      "modeled_closes": 118771,
-      "net_R_same_outcomes": -1950.5148,
-      "net_pnl_usd_same_outcomes": -292577.22,
+      "modeled_closes": 118779,
+      "net_R_same_outcomes": -1947.83519,
+      "net_pnl_usd_same_outcomes": -292175.28,
       "note": "Illustrative counterfactual repricing of the same fixed-horizon returns at 0.01% maker fee per side. No maker fills, queue priority, adverse selection, partial fills, spread capture, funding or impact are verified; canonical PnL remains unchanged."
     },
-    "net_fee_only_pnl_usd": -1242745.22,
+    "net_fee_only_pnl_usd": -1242407.28,
     "not_wallet_equity": true,
     "real_spread_funding_and_impact_unproven": true,
-    "roundtrip_fee_usd": 1187710.0
+    "roundtrip_fee_usd": 1187790.0
   },
   "eligible_perpetual_timely": {
-    "expectancy_R": -0.06714,
-    "n": 106888,
-    "net_R": -7176.19488
+    "expectancy_R": -0.06711,
+    "n": 106896,
+    "net_R": -7173.94194
   },
   "entry_mode": "legacy-explore",
   "entry_opportunity_audit": {
-    "advanced_source_checks": 32,
+    "advanced_source_checks": 17,
     "band_signal_gate_counts": {
-      "band_previous_std_positive": 32,
+      "band_previous_std_positive": 17,
       "bandrev_complete_long": 0,
       "bandrev_complete_short": 0,
       "bandrev_current_reentry_long": 0,
       "bandrev_current_reentry_short": 0,
       "bandrev_directional_recovery_long": 0,
       "bandrev_directional_recovery_short": 0,
-      "bandrev_previous_outside_long": 1,
-      "bandrev_previous_outside_short": 3,
+      "bandrev_previous_outside_long": 0,
+      "bandrev_previous_outside_short": 0,
       "bandsweep_confirmed_long": 0,
       "bandsweep_confirmed_short": 0
     },
-    "concurrent_open_before_tick": 271,
-    "concurrent_open_remaining_before_tick": 779,
+    "concurrent_open_before_tick": 283,
+    "concurrent_open_remaining_before_tick": 767,
     "confirmed_arm_opportunities": {
-      "ATRCHAN-v1": 4,
+      "ATRCHAN-v1": 1,
+      "BR-v3": 1,
+      "BRREG-v1": 1,
       "DC-v1": 1,
-      "EFFTREND-v1": 1,
-      "LS-v3": 4,
-      "MR-v3": 2,
-      "RSI-v1": 8,
-      "RSIREC-v1": 1,
-      "RSITREND-v1": 13,
-      "TP-v3": 2,
-      "TREND-v1": 4,
-      "VOLFADE-v1": 1
+      "RSI-v1": 1,
+      "RSITREND-v1": 1,
+      "TREND-v1": 1
     },
     "daily_new_entry_quota": 1750,
     "effective_new_slots_before_signal_checks": 20,
-    "eligible_quote_symbols": 36,
+    "eligible_quote_symbols": 35,
     "entry_mode": "legacy-explore",
     "fresh_entry_quote_rejections": 0,
     "new_paper_opens_by_arm": {
-      "CTRL-v1": 8,
-      "LS-v3": 3,
-      "MR-proxy-v1": 4,
-      "RSI-v1": 4,
-      "RSIREC-v1": 1
+      "CTRL-v1": 1,
+      "MR-proxy-v1": 1,
+      "RSI-v1": 1
     },
     "no_confirmed_signal_baseline_probes_allowed": 1,
-    "no_confirmed_signal_proxy_slots_skipped": 12,
+    "no_confirmed_signal_proxy_slots_skipped": 14,
     "no_new_entry_reason": null,
     "no_signal_baseline_probe_percent": 20,
     "note": "Counts ONLY inspected real opportunities. Missing/failed OKX candles are excluded and never counted as genuine no-signal. A 20%-of-unique-symbol-slot fallback probe is permitted after valid candles with NO confirmed signal; monitoring and other CLOSE outcomes never drive fallback inclusion. Strategy evidence still requires independent forward validation.",
     "paper_only": true,
-    "quiet_24h_quotes_admitted": 3,
+    "quiet_24h_quotes_admitted": 0,
     "recent_7d_confirmed_open_counts": {
       "ATRCHAN-v1": 0,
       "BANDREV-v1": 12,
@@ -2932,14 +2926,14 @@
       "CROSS-v1": 106,
       "DC-v1": 0,
       "EFFTREND-v1": 0,
-      "FB-v3": 225,
+      "FB-v3": 224,
       "IBREAK-v1": 0,
       "IMPULSE-v1": 583,
-      "LS-v3": 442,
+      "LS-v3": 445,
       "MR-v3": 528,
       "RANGE-v1": 217,
-      "RSI-v1": 467,
-      "RSIREC-v1": 205,
+      "RSI-v1": 471,
+      "RSIREC-v1": 206,
       "RSITREND-v1": 0,
       "TP-v3": 0,
       "TPREG-v1": 0,
@@ -2952,10 +2946,10 @@
     },
     "requested_new_slots": 20,
     "scope": "real fresh market quote, distinct unsampled instrument/15m slot, within quota",
-    "screened_symbol_slots": 32,
-    "skipped_by_symbol_slot_or_capacity": 0,
-    "slots_with_any_confirmed_signal": 19,
-    "slots_with_no_confirmed_signal": 13,
+    "screened_symbol_slots": 17,
+    "skipped_by_symbol_slot_or_capacity": 18,
+    "slots_with_any_confirmed_signal": 2,
+    "slots_with_no_confirmed_signal": 15,
     "symbol_decision_schema": "per-symbol-opportunity-v1",
     "symbol_decisions": [
       {
@@ -2964,19 +2958,19 @@
         "decision": "NO_SIGNAL_NOT_SAMPLED",
         "last_stage": "sampling",
         "market_type": "perpetual",
-        "pct24h": -3.158113,
+        "pct24h": -3.224756,
         "provider": "okx-swap",
-        "quote_age_seconds": -24.636,
-        "quote_volume_24h": 5351962504.37,
+        "quote_age_seconds": -25.598,
+        "quote_volume_24h": 5399089448.82,
         "reason": "predeclared_20_percent_control_sampling",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -3.158113,
+            "pct24h": -3.224756,
             "provider": "okx-swap",
-            "quote_age_seconds": -24.636,
-            "quote_volume_24h": 5351962504.37,
+            "quote_age_seconds": -25.598,
+            "quote_volume_24h": 5399089448.82,
             "stage": "quote"
           },
           {
@@ -2999,19 +2993,19 @@
         "decision": "NO_SIGNAL_NOT_SAMPLED",
         "last_stage": "sampling",
         "market_type": "perpetual",
-        "pct24h": -1.526606,
+        "pct24h": -1.495142,
         "provider": "okx-swap",
-        "quote_age_seconds": -24.333,
-        "quote_volume_24h": 4539155138.2,
+        "quote_age_seconds": -26.199,
+        "quote_volume_24h": 4575280280.35,
         "reason": "predeclared_20_percent_control_sampling",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -1.526606,
+            "pct24h": -1.495142,
             "provider": "okx-swap",
-            "quote_age_seconds": -24.333,
-            "quote_volume_24h": 4539155138.2,
+            "quote_age_seconds": -26.199,
+            "quote_volume_24h": 4575280280.35,
             "stage": "quote"
           },
           {
@@ -3034,19 +3028,19 @@
         "decision": "NO_SIGNAL_NOT_SAMPLED",
         "last_stage": "sampling",
         "market_type": "perpetual",
-        "pct24h": -2.725232,
+        "pct24h": -2.898783,
         "provider": "okx-swap",
-        "quote_age_seconds": -24.634,
-        "quote_volume_24h": 707764514.49,
+        "quote_age_seconds": -26.065,
+        "quote_volume_24h": 670930163.08,
         "reason": "predeclared_20_percent_control_sampling",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -2.725232,
+            "pct24h": -2.898783,
             "provider": "okx-swap",
-            "quote_age_seconds": -24.634,
-            "quote_volume_24h": 707764514.49,
+            "quote_age_seconds": -26.065,
+            "quote_volume_24h": 670930163.08,
             "stage": "quote"
           },
           {
@@ -3069,19 +3063,19 @@
         "decision": "NO_SIGNAL_NOT_SAMPLED",
         "last_stage": "sampling",
         "market_type": "perpetual",
-        "pct24h": -2.532924,
+        "pct24h": -2.419762,
         "provider": "okx-swap",
-        "quote_age_seconds": -25.239,
-        "quote_volume_24h": 24457412.41,
+        "quote_age_seconds": -26.396,
+        "quote_volume_24h": 24430606.0,
         "reason": "predeclared_20_percent_control_sampling",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -2.532924,
+            "pct24h": -2.419762,
             "provider": "okx-swap",
-            "quote_age_seconds": -25.239,
-            "quote_volume_24h": 24457412.41,
+            "quote_age_seconds": -26.396,
+            "quote_volume_24h": 24430606.0,
             "stage": "quote"
           },
           {
@@ -3099,140 +3093,84 @@
         "symbol": "BNB"
       },
       {
-        "candidate_count": 2,
-        "confirmed_arms": [
-          "RSITREND-v1",
-          "TREND-v1"
-        ],
-        "decision": "PAPER_OPEN_CREATED",
-        "horizon_hours": 2,
-        "last_stage": "entry",
+        "decision": "SKIPPED_CAPACITY_OR_DUPLICATE",
+        "last_stage": "capacity",
         "market_type": "perpetual",
-        "pct24h": -1.811737,
+        "pct24h": -1.760841,
         "provider": "okx-swap",
-        "quote_age_seconds": -25.253,
-        "quote_volume_24h": 138783999.93,
-        "record_id": "LAB-119174",
-        "side": "LONG",
+        "quote_age_seconds": -26.203,
+        "quote_volume_24h": 138862767.62,
+        "reason": "one_per_symbol_slot_or_daily_or_open_cap",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -1.811737,
+            "pct24h": -1.760841,
             "provider": "okx-swap",
-            "quote_age_seconds": -25.253,
-            "quote_volume_24h": 138783999.93,
+            "quote_age_seconds": -26.203,
+            "quote_volume_24h": 138862767.62,
             "stage": "quote"
           },
           {
-            "candidate_count": 2,
-            "confirmed_arms": [
-              "RSITREND-v1",
-              "TREND-v1"
-            ],
-            "outcome": "CONFIRMED_SIGNAL",
-            "stage": "signal"
-          },
-          {
-            "horizon_hours": 2,
-            "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119174",
-            "side": "LONG",
-            "stage": "entry",
-            "strategy": "CTRL-v1"
+            "outcome": "SKIPPED_CAPACITY_OR_DUPLICATE",
+            "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+            "stage": "capacity"
           }
         ],
-        "strategy": "CTRL-v1",
         "symbol": "XRP"
       },
       {
-        "candidate_count": 1,
-        "confirmed_arms": [
-          "LS-v3"
-        ],
-        "decision": "PAPER_OPEN_CREATED",
-        "horizon_hours": 8,
-        "last_stage": "entry",
+        "decision": "SKIPPED_CAPACITY_OR_DUPLICATE",
+        "last_stage": "capacity",
         "market_type": "perpetual",
-        "pct24h": -0.996933,
+        "pct24h": -1.227936,
         "provider": "okx-swap",
-        "quote_age_seconds": -25.637,
-        "quote_volume_24h": 33449274.23,
-        "record_id": "LAB-119176",
-        "side": "SHORT",
+        "quote_age_seconds": -25.995,
+        "quote_volume_24h": 33522899.55,
+        "reason": "one_per_symbol_slot_or_daily_or_open_cap",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -0.996933,
+            "pct24h": -1.227936,
             "provider": "okx-swap",
-            "quote_age_seconds": -25.637,
-            "quote_volume_24h": 33449274.23,
+            "quote_age_seconds": -25.995,
+            "quote_volume_24h": 33522899.55,
             "stage": "quote"
           },
           {
-            "candidate_count": 1,
-            "confirmed_arms": [
-              "LS-v3"
-            ],
-            "outcome": "CONFIRMED_SIGNAL",
-            "stage": "signal"
-          },
-          {
-            "horizon_hours": 8,
-            "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119176",
-            "side": "SHORT",
-            "stage": "entry",
-            "strategy": "LS-v3"
+            "outcome": "SKIPPED_CAPACITY_OR_DUPLICATE",
+            "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+            "stage": "capacity"
           }
         ],
-        "strategy": "LS-v3",
         "symbol": "ADA"
       },
       {
-        "candidate_count": 1,
-        "confirmed_arms": [
-          "TP-v3"
-        ],
-        "decision": "PAPER_OPEN_CREATED",
-        "horizon_hours": 8,
-        "last_stage": "entry",
+        "decision": "SKIPPED_CAPACITY_OR_DUPLICATE",
+        "last_stage": "capacity",
         "market_type": "perpetual",
-        "pct24h": -3.246618,
+        "pct24h": -3.247294,
         "provider": "okx-swap",
-        "quote_age_seconds": -25.256,
-        "quote_volume_24h": 108993169.48,
-        "record_id": "LAB-119168",
-        "side": "SHORT",
+        "quote_age_seconds": -26.904,
+        "quote_volume_24h": 108825070.92,
+        "reason": "one_per_symbol_slot_or_daily_or_open_cap",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -3.246618,
+            "pct24h": -3.247294,
             "provider": "okx-swap",
-            "quote_age_seconds": -25.256,
-            "quote_volume_24h": 108993169.48,
+            "quote_age_seconds": -26.904,
+            "quote_volume_24h": 108825070.92,
             "stage": "quote"
           },
           {
-            "candidate_count": 1,
-            "confirmed_arms": [
-              "TP-v3"
-            ],
-            "outcome": "CONFIRMED_SIGNAL",
-            "stage": "signal"
-          },
-          {
-            "horizon_hours": 8,
-            "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119168",
-            "side": "SHORT",
-            "stage": "entry",
-            "strategy": "CTRL-v1"
+            "outcome": "SKIPPED_CAPACITY_OR_DUPLICATE",
+            "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+            "stage": "capacity"
           }
         ],
-        "strategy": "CTRL-v1",
         "symbol": "DOGE"
       },
       {
@@ -3241,19 +3179,19 @@
         "decision": "NO_SIGNAL_NOT_SAMPLED",
         "last_stage": "sampling",
         "market_type": "perpetual",
-        "pct24h": -3.274268,
+        "pct24h": -3.314917,
         "provider": "okx-swap",
-        "quote_age_seconds": -25.243,
-        "quote_volume_24h": 21110092.0,
+        "quote_age_seconds": -16.411,
+        "quote_volume_24h": 21099910.37,
         "reason": "predeclared_20_percent_control_sampling",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -3.274268,
+            "pct24h": -3.314917,
             "provider": "okx-swap",
-            "quote_age_seconds": -25.243,
-            "quote_volume_24h": 21110092.0,
+            "quote_age_seconds": -16.411,
+            "quote_volume_24h": 21099910.37,
             "stage": "quote"
           },
           {
@@ -3271,26 +3209,51 @@
         "symbol": "LINK"
       },
       {
-        "candidate_count": 0,
-        "confirmed_arms": [],
-        "decision": "PAPER_OPEN_CREATED",
-        "horizon_hours": 4,
-        "last_stage": "entry",
+        "decision": "SKIPPED_CAPACITY_OR_DUPLICATE",
+        "last_stage": "capacity",
         "market_type": "perpetual",
-        "pct24h": -1.229364,
+        "pct24h": -1.211376,
         "provider": "okx-swap",
-        "quote_age_seconds": -25.94,
-        "quote_volume_24h": 13595170.78,
-        "record_id": "LAB-119167",
-        "side": "LONG",
+        "quote_age_seconds": -26.596,
+        "quote_volume_24h": 13603931.42,
+        "reason": "one_per_symbol_slot_or_daily_or_open_cap",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -1.229364,
+            "pct24h": -1.211376,
             "provider": "okx-swap",
-            "quote_age_seconds": -25.94,
-            "quote_volume_24h": 13595170.78,
+            "quote_age_seconds": -26.596,
+            "quote_volume_24h": 13603931.42,
+            "stage": "quote"
+          },
+          {
+            "outcome": "SKIPPED_CAPACITY_OR_DUPLICATE",
+            "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+            "stage": "capacity"
+          }
+        ],
+        "symbol": "AVAX"
+      },
+      {
+        "candidate_count": 0,
+        "confirmed_arms": [],
+        "decision": "NO_SIGNAL_NOT_SAMPLED",
+        "last_stage": "sampling",
+        "market_type": "perpetual",
+        "pct24h": -2.528776,
+        "provider": "okx-swap",
+        "quote_age_seconds": -16.701,
+        "quote_volume_24h": 33609470.5,
+        "reason": "predeclared_20_percent_control_sampling",
+        "stages": [
+          {
+            "market_type": "perpetual",
+            "outcome": "ELIGIBLE_QUOTE",
+            "pct24h": -2.528776,
+            "provider": "okx-swap",
+            "quote_age_seconds": -16.701,
+            "quote_volume_24h": 33609470.5,
             "stage": "quote"
           },
           {
@@ -3300,40 +3263,9 @@
             "stage": "signal"
           },
           {
-            "horizon_hours": 4,
-            "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119167",
-            "side": "LONG",
-            "stage": "entry",
-            "strategy": "CTRL-v1"
-          }
-        ],
-        "strategy": "CTRL-v1",
-        "symbol": "AVAX"
-      },
-      {
-        "decision": "NOT_SCREENED_AFTER_BUDGET",
-        "last_stage": "budget",
-        "market_type": "perpetual",
-        "pct24h": -2.424983,
-        "provider": "okx-swap",
-        "quote_age_seconds": -25.741,
-        "quote_volume_24h": 33878157.86,
-        "reason": "requested_new_slots_or_run_capacity_exhausted",
-        "stages": [
-          {
-            "market_type": "perpetual",
-            "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -2.424983,
-            "provider": "okx-swap",
-            "quote_age_seconds": -25.741,
-            "quote_volume_24h": 33878157.86,
-            "stage": "quote"
-          },
-          {
-            "outcome": "NOT_SCREENED_AFTER_BUDGET",
-            "reason": "requested_new_slots_or_run_capacity_exhausted",
-            "stage": "budget"
+            "outcome": "NO_SIGNAL_NOT_SAMPLED",
+            "reason": "predeclared_20_percent_control_sampling",
+            "stage": "sampling"
           }
         ],
         "symbol": "SUI"
@@ -3344,19 +3276,19 @@
         "decision": "NO_SIGNAL_NOT_SAMPLED",
         "last_stage": "sampling",
         "market_type": "perpetual",
-        "pct24h": -3.897979,
+        "pct24h": -3.77858,
         "provider": "okx-swap",
-        "quote_age_seconds": -16.942,
-        "quote_volume_24h": 20684007.38,
+        "quote_age_seconds": -27.2,
+        "quote_volume_24h": 20712762.44,
         "reason": "predeclared_20_percent_control_sampling",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -3.897979,
+            "pct24h": -3.77858,
             "provider": "okx-swap",
-            "quote_age_seconds": -16.942,
-            "quote_volume_24h": 20684007.38,
+            "quote_age_seconds": -27.2,
+            "quote_volume_24h": 20712762.44,
             "stage": "quote"
           },
           {
@@ -3379,19 +3311,19 @@
         "decision": "NO_SIGNAL_NOT_SAMPLED",
         "last_stage": "sampling",
         "market_type": "perpetual",
-        "pct24h": 0.426305,
+        "pct24h": 0.506958,
         "provider": "okx-swap",
-        "quote_age_seconds": -25.739,
-        "quote_volume_24h": 3625280.84,
+        "quote_age_seconds": -27.202,
+        "quote_volume_24h": 3620457.55,
         "reason": "predeclared_20_percent_control_sampling",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": 0.426305,
+            "pct24h": 0.506958,
             "provider": "okx-swap",
-            "quote_age_seconds": -25.739,
-            "quote_volume_24h": 3625280.84,
+            "quote_age_seconds": -27.202,
+            "quote_volume_24h": 3620457.55,
             "stage": "quote"
           },
           {
@@ -3409,410 +3341,260 @@
         "symbol": "TRX"
       },
       {
-        "candidate_count": 1,
-        "confirmed_arms": [
-          "RSITREND-v1"
-        ],
-        "decision": "PAPER_OPEN_CREATED",
-        "horizon_hours": 12,
-        "last_stage": "entry",
+        "decision": "SKIPPED_CAPACITY_OR_DUPLICATE",
+        "last_stage": "capacity",
         "market_type": "perpetual",
-        "pct24h": -1.00365,
+        "pct24h": -1.258665,
         "provider": "okx-swap",
-        "quote_age_seconds": -25.74,
-        "quote_volume_24h": 7593007.4,
-        "record_id": "LAB-119177",
-        "side": "LONG",
+        "quote_age_seconds": -26.707,
+        "quote_volume_24h": 7601157.62,
+        "reason": "one_per_symbol_slot_or_daily_or_open_cap",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -1.00365,
+            "pct24h": -1.258665,
             "provider": "okx-swap",
-            "quote_age_seconds": -25.74,
-            "quote_volume_24h": 7593007.4,
+            "quote_age_seconds": -26.707,
+            "quote_volume_24h": 7601157.62,
             "stage": "quote"
           },
           {
-            "candidate_count": 1,
-            "confirmed_arms": [
-              "RSITREND-v1"
-            ],
-            "outcome": "CONFIRMED_SIGNAL",
-            "stage": "signal"
-          },
-          {
-            "horizon_hours": 12,
-            "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119177",
-            "side": "LONG",
-            "stage": "entry",
-            "strategy": "MR-proxy-v1"
+            "outcome": "SKIPPED_CAPACITY_OR_DUPLICATE",
+            "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+            "stage": "capacity"
           }
         ],
-        "strategy": "MR-proxy-v1",
         "symbol": "DOT"
       },
       {
-        "candidate_count": 1,
-        "confirmed_arms": [
-          "RSITREND-v1"
-        ],
-        "decision": "PAPER_OPEN_CREATED",
-        "horizon_hours": 1,
-        "last_stage": "entry",
+        "decision": "SKIPPED_CAPACITY_OR_DUPLICATE",
+        "last_stage": "capacity",
         "market_type": "perpetual",
-        "pct24h": -2.593775,
+        "pct24h": -2.237762,
         "provider": "okx-swap",
-        "quote_age_seconds": -25.629,
-        "quote_volume_24h": 33358515.6,
-        "record_id": "LAB-119163",
-        "side": "LONG",
+        "quote_age_seconds": -17.295,
+        "quote_volume_24h": 33668434.53,
+        "reason": "one_per_symbol_slot_or_daily_or_open_cap",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -2.593775,
+            "pct24h": -2.237762,
             "provider": "okx-swap",
-            "quote_age_seconds": -25.629,
-            "quote_volume_24h": 33358515.6,
+            "quote_age_seconds": -17.295,
+            "quote_volume_24h": 33668434.53,
             "stage": "quote"
           },
           {
-            "candidate_count": 1,
-            "confirmed_arms": [
-              "RSITREND-v1"
-            ],
-            "outcome": "CONFIRMED_SIGNAL",
-            "stage": "signal"
-          },
-          {
-            "horizon_hours": 1,
-            "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119163",
-            "side": "LONG",
-            "stage": "entry",
-            "strategy": "MR-proxy-v1"
+            "outcome": "SKIPPED_CAPACITY_OR_DUPLICATE",
+            "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+            "stage": "capacity"
           }
         ],
-        "strategy": "MR-proxy-v1",
         "symbol": "UNI"
       },
       {
-        "candidate_count": 2,
-        "confirmed_arms": [
-          "RSI-v1",
-          "RSITREND-v1"
-        ],
-        "decision": "PAPER_OPEN_CREATED",
-        "horizon_hours": 2,
-        "last_stage": "entry",
+        "decision": "SKIPPED_CAPACITY_OR_DUPLICATE",
+        "last_stage": "capacity",
         "market_type": "perpetual",
-        "pct24h": -0.413052,
+        "pct24h": -0.712148,
         "provider": "okx-swap",
-        "quote_age_seconds": -26.041,
-        "quote_volume_24h": 18996077.08,
-        "record_id": "LAB-119173",
-        "side": "SHORT",
+        "quote_age_seconds": -26.901,
+        "quote_volume_24h": 19088789.95,
+        "reason": "one_per_symbol_slot_or_daily_or_open_cap",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -0.413052,
+            "pct24h": -0.712148,
             "provider": "okx-swap",
-            "quote_age_seconds": -26.041,
-            "quote_volume_24h": 18996077.08,
+            "quote_age_seconds": -26.901,
+            "quote_volume_24h": 19088789.95,
             "stage": "quote"
           },
           {
-            "candidate_count": 2,
-            "confirmed_arms": [
-              "RSI-v1",
-              "RSITREND-v1"
-            ],
-            "outcome": "CONFIRMED_SIGNAL",
-            "stage": "signal"
-          },
-          {
-            "horizon_hours": 2,
-            "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119173",
-            "side": "SHORT",
-            "stage": "entry",
-            "strategy": "CTRL-v1"
+            "outcome": "SKIPPED_CAPACITY_OR_DUPLICATE",
+            "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+            "stage": "capacity"
           }
         ],
-        "strategy": "CTRL-v1",
         "symbol": "AAVE"
       },
       {
-        "candidate_count": 1,
-        "confirmed_arms": [
-          "RSITREND-v1"
+        "decision": "SKIPPED_CAPACITY_OR_DUPLICATE",
+        "last_stage": "capacity",
+        "market_type": "perpetual",
+        "pct24h": 0.559284,
+        "provider": "okx-swap",
+        "quote_age_seconds": -27.7,
+        "quote_volume_24h": 111686370.5,
+        "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+        "stages": [
+          {
+            "market_type": "perpetual",
+            "outcome": "ELIGIBLE_QUOTE",
+            "pct24h": 0.559284,
+            "provider": "okx-swap",
+            "quote_age_seconds": -27.7,
+            "quote_volume_24h": 111686370.5,
+            "stage": "quote"
+          },
+          {
+            "outcome": "SKIPPED_CAPACITY_OR_DUPLICATE",
+            "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+            "stage": "capacity"
+          }
         ],
+        "symbol": "NEAR"
+      },
+      {
+        "decision": "SKIPPED_CAPACITY_OR_DUPLICATE",
+        "last_stage": "capacity",
+        "market_type": "perpetual",
+        "pct24h": -1.235576,
+        "provider": "okx-swap",
+        "quote_age_seconds": -27.699,
+        "quote_volume_24h": 3162618.26,
+        "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+        "stages": [
+          {
+            "market_type": "perpetual",
+            "outcome": "ELIGIBLE_QUOTE",
+            "pct24h": -1.235576,
+            "provider": "okx-swap",
+            "quote_age_seconds": -27.699,
+            "quote_volume_24h": 3162618.26,
+            "stage": "quote"
+          },
+          {
+            "outcome": "SKIPPED_CAPACITY_OR_DUPLICATE",
+            "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+            "stage": "capacity"
+          }
+        ],
+        "symbol": "ATOM"
+      },
+      {
+        "decision": "SKIPPED_CAPACITY_OR_DUPLICATE",
+        "last_stage": "capacity",
+        "market_type": "perpetual",
+        "pct24h": -2.42968,
+        "provider": "okx-swap",
+        "quote_age_seconds": -27.895,
+        "quote_volume_24h": 16159603.78,
+        "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+        "stages": [
+          {
+            "market_type": "perpetual",
+            "outcome": "ELIGIBLE_QUOTE",
+            "pct24h": -2.42968,
+            "provider": "okx-swap",
+            "quote_age_seconds": -27.895,
+            "quote_volume_24h": 16159603.78,
+            "stage": "quote"
+          },
+          {
+            "outcome": "SKIPPED_CAPACITY_OR_DUPLICATE",
+            "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+            "stage": "capacity"
+          }
+        ],
+        "symbol": "ARB"
+      },
+      {
+        "decision": "SKIPPED_CAPACITY_OR_DUPLICATE",
+        "last_stage": "capacity",
+        "market_type": "perpetual",
+        "pct24h": -0.83612,
+        "provider": "okx-swap",
+        "quote_age_seconds": -16.703,
+        "quote_volume_24h": 5709995.91,
+        "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+        "stages": [
+          {
+            "market_type": "perpetual",
+            "outcome": "ELIGIBLE_QUOTE",
+            "pct24h": -0.83612,
+            "provider": "okx-swap",
+            "quote_age_seconds": -16.703,
+            "quote_volume_24h": 5709995.91,
+            "stage": "quote"
+          },
+          {
+            "outcome": "SKIPPED_CAPACITY_OR_DUPLICATE",
+            "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+            "stage": "capacity"
+          }
+        ],
+        "symbol": "OP"
+      },
+      {
+        "decision": "SKIPPED_CAPACITY_OR_DUPLICATE",
+        "last_stage": "capacity",
+        "market_type": "perpetual",
+        "pct24h": -3.725416,
+        "provider": "okx-swap",
+        "quote_age_seconds": -27.805,
+        "quote_volume_24h": 5802004.48,
+        "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+        "stages": [
+          {
+            "market_type": "perpetual",
+            "outcome": "ELIGIBLE_QUOTE",
+            "pct24h": -3.725416,
+            "provider": "okx-swap",
+            "quote_age_seconds": -27.805,
+            "quote_volume_24h": 5802004.48,
+            "stage": "quote"
+          },
+          {
+            "outcome": "SKIPPED_CAPACITY_OR_DUPLICATE",
+            "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+            "stage": "capacity"
+          }
+        ],
+        "symbol": "INJ"
+      },
+      {
+        "candidate_count": 0,
+        "confirmed_arms": [],
         "decision": "PAPER_OPEN_CREATED",
         "horizon_hours": 2,
         "last_stage": "entry",
         "market_type": "perpetual",
-        "pct24h": 1.540195,
+        "pct24h": -1.15727,
         "provider": "okx-swap",
-        "quote_age_seconds": -26.636,
-        "quote_volume_24h": 113013397.67,
-        "record_id": "LAB-119166",
+        "quote_age_seconds": -27.897,
+        "quote_volume_24h": 4877826.46,
+        "record_id": "LAB-119179",
         "side": "SHORT",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": 1.540195,
+            "pct24h": -1.15727,
             "provider": "okx-swap",
-            "quote_age_seconds": -26.636,
-            "quote_volume_24h": 113013397.67,
+            "quote_age_seconds": -27.897,
+            "quote_volume_24h": 4877826.46,
             "stage": "quote"
           },
           {
-            "candidate_count": 1,
-            "confirmed_arms": [
-              "RSITREND-v1"
-            ],
-            "outcome": "CONFIRMED_SIGNAL",
+            "candidate_count": 0,
+            "confirmed_arms": [],
+            "outcome": "VALID_NO_SIGNAL",
             "stage": "signal"
           },
           {
             "horizon_hours": 2,
             "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119166",
-            "side": "SHORT",
-            "stage": "entry",
-            "strategy": "MR-proxy-v1"
-          }
-        ],
-        "strategy": "MR-proxy-v1",
-        "symbol": "NEAR"
-      },
-      {
-        "candidate_count": 3,
-        "confirmed_arms": [
-          "MR-v3",
-          "RSI-v1",
-          "RSITREND-v1"
-        ],
-        "decision": "PAPER_OPEN_CREATED",
-        "horizon_hours": 4,
-        "last_stage": "entry",
-        "market_type": "perpetual",
-        "pct24h": -1.276161,
-        "provider": "okx-swap",
-        "quote_age_seconds": -26.233,
-        "quote_volume_24h": 3198339.93,
-        "record_id": "LAB-119175",
-        "side": "LONG",
-        "stages": [
-          {
-            "market_type": "perpetual",
-            "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -1.276161,
-            "provider": "okx-swap",
-            "quote_age_seconds": -26.233,
-            "quote_volume_24h": 3198339.93,
-            "stage": "quote"
-          },
-          {
-            "candidate_count": 3,
-            "confirmed_arms": [
-              "MR-v3",
-              "RSI-v1",
-              "RSITREND-v1"
-            ],
-            "outcome": "CONFIRMED_SIGNAL",
-            "stage": "signal"
-          },
-          {
-            "horizon_hours": 4,
-            "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119175",
-            "side": "LONG",
-            "stage": "entry",
-            "strategy": "CTRL-v1"
-          }
-        ],
-        "strategy": "CTRL-v1",
-        "symbol": "ATOM"
-      },
-      {
-        "candidate_count": 1,
-        "confirmed_arms": [
-          "RSI-v1"
-        ],
-        "decision": "PAPER_OPEN_CREATED",
-        "horizon_hours": 1,
-        "last_stage": "entry",
-        "market_type": "perpetual",
-        "pct24h": -2.270892,
-        "provider": "okx-swap",
-        "quote_age_seconds": -17.137,
-        "quote_volume_24h": 16313612.22,
-        "record_id": "LAB-119169",
-        "side": "SHORT",
-        "stages": [
-          {
-            "market_type": "perpetual",
-            "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -2.270892,
-            "provider": "okx-swap",
-            "quote_age_seconds": -17.137,
-            "quote_volume_24h": 16313612.22,
-            "stage": "quote"
-          },
-          {
-            "candidate_count": 1,
-            "confirmed_arms": [
-              "RSI-v1"
-            ],
-            "outcome": "CONFIRMED_SIGNAL",
-            "stage": "signal"
-          },
-          {
-            "horizon_hours": 1,
-            "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119169",
+            "record_id": "LAB-119179",
             "side": "SHORT",
             "stage": "entry",
             "strategy": "CTRL-v1"
           }
         ],
         "strategy": "CTRL-v1",
-        "symbol": "ARB"
-      },
-      {
-        "candidate_count": 4,
-        "confirmed_arms": [
-          "ATRCHAN-v1",
-          "LS-v3",
-          "RSITREND-v1",
-          "TREND-v1"
-        ],
-        "decision": "PAPER_OPEN_CREATED",
-        "horizon_hours": 8,
-        "last_stage": "entry",
-        "market_type": "perpetual",
-        "pct24h": -0.594966,
-        "provider": "okx-swap",
-        "quote_age_seconds": -26.243,
-        "quote_volume_24h": 5742395.72,
-        "record_id": "LAB-119161",
-        "side": "SHORT",
-        "stages": [
-          {
-            "market_type": "perpetual",
-            "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -0.594966,
-            "provider": "okx-swap",
-            "quote_age_seconds": -26.243,
-            "quote_volume_24h": 5742395.72,
-            "stage": "quote"
-          },
-          {
-            "candidate_count": 4,
-            "confirmed_arms": [
-              "ATRCHAN-v1",
-              "LS-v3",
-              "RSITREND-v1",
-              "TREND-v1"
-            ],
-            "outcome": "CONFIRMED_SIGNAL",
-            "stage": "signal"
-          },
-          {
-            "horizon_hours": 8,
-            "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119161",
-            "side": "SHORT",
-            "stage": "entry",
-            "strategy": "LS-v3"
-          }
-        ],
-        "strategy": "LS-v3",
-        "symbol": "OP"
-      },
-      {
-        "candidate_count": 5,
-        "confirmed_arms": [
-          "DC-v1",
-          "EFFTREND-v1",
-          "MR-v3",
-          "RSI-v1",
-          "RSITREND-v1"
-        ],
-        "decision": "PAPER_OPEN_CREATED",
-        "horizon_hours": 8,
-        "last_stage": "entry",
-        "market_type": "perpetual",
-        "pct24h": -3.746452,
-        "provider": "okx-swap",
-        "quote_age_seconds": -26.639,
-        "quote_volume_24h": 5785508.69,
-        "record_id": "LAB-119165",
-        "side": "SHORT",
-        "stages": [
-          {
-            "market_type": "perpetual",
-            "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -3.746452,
-            "provider": "okx-swap",
-            "quote_age_seconds": -26.639,
-            "quote_volume_24h": 5785508.69,
-            "stage": "quote"
-          },
-          {
-            "candidate_count": 5,
-            "confirmed_arms": [
-              "DC-v1",
-              "EFFTREND-v1",
-              "MR-v3",
-              "RSI-v1",
-              "RSITREND-v1"
-            ],
-            "outcome": "CONFIRMED_SIGNAL",
-            "stage": "signal"
-          },
-          {
-            "horizon_hours": 8,
-            "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119165",
-            "side": "SHORT",
-            "stage": "entry",
-            "strategy": "RSI-v1"
-          }
-        ],
-        "strategy": "RSI-v1",
-        "symbol": "INJ"
-      },
-      {
-        "decision": "NOT_SCREENED_AFTER_BUDGET",
-        "last_stage": "budget",
-        "market_type": "perpetual",
-        "pct24h": -1.158645,
-        "provider": "okx-swap",
-        "quote_age_seconds": -27.237,
-        "quote_volume_24h": 4847496.89,
-        "reason": "requested_new_slots_or_run_capacity_exhausted",
-        "stages": [
-          {
-            "market_type": "perpetual",
-            "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -1.158645,
-            "provider": "okx-swap",
-            "quote_age_seconds": -27.237,
-            "quote_volume_24h": 4847496.89,
-            "stage": "quote"
-          },
-          {
-            "outcome": "NOT_SCREENED_AFTER_BUDGET",
-            "reason": "requested_new_slots_or_run_capacity_exhausted",
-            "stage": "budget"
-          }
-        ],
         "symbol": "APT"
       },
       {
@@ -3821,19 +3603,19 @@
         "decision": "NO_SIGNAL_NOT_SAMPLED",
         "last_stage": "sampling",
         "market_type": "perpetual",
-        "pct24h": -0.80786,
+        "pct24h": -0.873362,
         "provider": "okx-swap",
-        "quote_age_seconds": -27.243,
-        "quote_volume_24h": 18722250.11,
+        "quote_age_seconds": -27.703,
+        "quote_volume_24h": 18840263.43,
         "reason": "predeclared_20_percent_control_sampling",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -0.80786,
+            "pct24h": -0.873362,
             "provider": "okx-swap",
-            "quote_age_seconds": -27.243,
-            "quote_volume_24h": 18722250.11,
+            "quote_age_seconds": -27.703,
+            "quote_volume_24h": 18840263.43,
             "stage": "quote"
           },
           {
@@ -3851,114 +3633,72 @@
         "symbol": "FIL"
       },
       {
-        "candidate_count": 2,
-        "confirmed_arms": [
-          "RSIREC-v1",
-          "RSITREND-v1"
-        ],
-        "decision": "PAPER_OPEN_CREATED",
-        "horizon_hours": 24,
-        "last_stage": "entry",
+        "decision": "SKIPPED_CAPACITY_OR_DUPLICATE",
+        "last_stage": "capacity",
         "market_type": "perpetual",
-        "pct24h": -5.422395,
+        "pct24h": -5.757761,
         "provider": "okx-swap",
-        "quote_age_seconds": -27.246,
-        "quote_volume_24h": 74473011.08,
-        "record_id": "LAB-119158",
-        "side": "LONG",
+        "quote_age_seconds": -27.703,
+        "quote_volume_24h": 73834811.78,
+        "reason": "one_per_symbol_slot_or_daily_or_open_cap",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -5.422395,
+            "pct24h": -5.757761,
             "provider": "okx-swap",
-            "quote_age_seconds": -27.246,
-            "quote_volume_24h": 74473011.08,
+            "quote_age_seconds": -27.703,
+            "quote_volume_24h": 73834811.78,
             "stage": "quote"
           },
           {
-            "candidate_count": 2,
-            "confirmed_arms": [
-              "RSIREC-v1",
-              "RSITREND-v1"
-            ],
-            "outcome": "CONFIRMED_SIGNAL",
-            "stage": "signal"
-          },
-          {
-            "horizon_hours": 24,
-            "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119158",
-            "side": "LONG",
-            "stage": "entry",
-            "strategy": "RSIREC-v1"
+            "outcome": "SKIPPED_CAPACITY_OR_DUPLICATE",
+            "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+            "stage": "capacity"
           }
         ],
-        "strategy": "RSIREC-v1",
         "symbol": "PEPE"
       },
       {
-        "candidate_count": 3,
-        "confirmed_arms": [
-          "ATRCHAN-v1",
-          "LS-v3",
-          "RSITREND-v1"
-        ],
-        "decision": "PAPER_OPEN_CREATED",
-        "horizon_hours": 4,
-        "last_stage": "entry",
+        "decision": "SKIPPED_CAPACITY_OR_DUPLICATE",
+        "last_stage": "capacity",
         "market_type": "perpetual",
-        "pct24h": -1.827243,
+        "pct24h": -1.739851,
         "provider": "okx-swap",
-        "quote_age_seconds": -27.245,
-        "quote_volume_24h": 2591639.84,
-        "record_id": "LAB-119164",
-        "side": "SHORT",
+        "quote_age_seconds": -17.404,
+        "quote_volume_24h": 2595968.98,
+        "reason": "one_per_symbol_slot_or_daily_or_open_cap",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -1.827243,
+            "pct24h": -1.739851,
             "provider": "okx-swap",
-            "quote_age_seconds": -27.245,
-            "quote_volume_24h": 2591639.84,
+            "quote_age_seconds": -17.404,
+            "quote_volume_24h": 2595968.98,
             "stage": "quote"
           },
           {
-            "candidate_count": 3,
-            "confirmed_arms": [
-              "ATRCHAN-v1",
-              "LS-v3",
-              "RSITREND-v1"
-            ],
-            "outcome": "CONFIRMED_SIGNAL",
-            "stage": "signal"
-          },
-          {
-            "horizon_hours": 4,
-            "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119164",
-            "side": "SHORT",
-            "stage": "entry",
-            "strategy": "LS-v3"
+            "outcome": "SKIPPED_CAPACITY_OR_DUPLICATE",
+            "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+            "stage": "capacity"
           }
         ],
-        "strategy": "LS-v3",
         "symbol": "WIF"
       },
       {
         "decision": "QUOTE_REJECTED",
         "last_stage": "quote",
         "provider": "kraken-spot-proxy",
-        "quote_age_seconds": -28.225,
-        "quote_volume_24h": 483175.1,
+        "quote_age_seconds": -29.066,
+        "quote_volume_24h": 476586.81,
         "reason": "LOW_QUOTE_VOLUME",
         "stages": [
           {
             "outcome": "QUOTE_REJECTED",
             "provider": "kraken-spot-proxy",
-            "quote_age_seconds": -28.225,
-            "quote_volume_24h": 483175.1,
+            "quote_age_seconds": -29.066,
+            "quote_volume_24h": 476586.81,
             "reason": "LOW_QUOTE_VOLUME",
             "stage": "quote"
           }
@@ -3966,75 +3706,75 @@
         "symbol": "TON"
       },
       {
-        "decision": "NOT_SCREENED_AFTER_BUDGET",
-        "last_stage": "budget",
-        "market_type": "perpetual",
-        "pct24h": -2.4,
-        "provider": "okx-swap",
-        "quote_age_seconds": -27.442,
-        "quote_volume_24h": 4021113.31,
-        "reason": "requested_new_slots_or_run_capacity_exhausted",
-        "stages": [
-          {
-            "market_type": "perpetual",
-            "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -2.4,
-            "provider": "okx-swap",
-            "quote_age_seconds": -27.442,
-            "quote_volume_24h": 4021113.31,
-            "stage": "quote"
-          },
-          {
-            "outcome": "NOT_SCREENED_AFTER_BUDGET",
-            "reason": "requested_new_slots_or_run_capacity_exhausted",
-            "stage": "budget"
-          }
-        ],
-        "symbol": "ETC"
-      },
-      {
         "candidate_count": 1,
         "confirmed_arms": [
-          "TP-v3"
+          "RSI-v1"
         ],
         "decision": "PAPER_OPEN_CREATED",
-        "horizon_hours": 8,
+        "horizon_hours": 2,
         "last_stage": "entry",
         "market_type": "perpetual",
-        "pct24h": -2.45564,
+        "pct24h": -2.441526,
         "provider": "okx-swap",
-        "quote_age_seconds": -28.247,
-        "quote_volume_24h": 17048503.96,
-        "record_id": "LAB-119171",
-        "side": "LONG",
+        "quote_age_seconds": -28.699,
+        "quote_volume_24h": 4022205.52,
+        "record_id": "LAB-119180",
+        "side": "SHORT",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -2.45564,
+            "pct24h": -2.441526,
             "provider": "okx-swap",
-            "quote_age_seconds": -28.247,
-            "quote_volume_24h": 17048503.96,
+            "quote_age_seconds": -28.699,
+            "quote_volume_24h": 4022205.52,
             "stage": "quote"
           },
           {
             "candidate_count": 1,
             "confirmed_arms": [
-              "TP-v3"
+              "RSI-v1"
             ],
             "outcome": "CONFIRMED_SIGNAL",
             "stage": "signal"
           },
           {
-            "horizon_hours": 8,
+            "horizon_hours": 2,
             "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119171",
-            "side": "LONG",
+            "record_id": "LAB-119180",
+            "side": "SHORT",
             "stage": "entry",
-            "strategy": "CTRL-v1"
+            "strategy": "RSI-v1"
           }
         ],
-        "strategy": "CTRL-v1",
+        "strategy": "RSI-v1",
+        "symbol": "ETC"
+      },
+      {
+        "decision": "SKIPPED_CAPACITY_OR_DUPLICATE",
+        "last_stage": "capacity",
+        "market_type": "perpetual",
+        "pct24h": -2.285322,
+        "provider": "okx-swap",
+        "quote_age_seconds": -28.901,
+        "quote_volume_24h": 17109618.68,
+        "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+        "stages": [
+          {
+            "market_type": "perpetual",
+            "outcome": "ELIGIBLE_QUOTE",
+            "pct24h": -2.285322,
+            "provider": "okx-swap",
+            "quote_age_seconds": -28.901,
+            "quote_volume_24h": 17109618.68,
+            "stage": "quote"
+          },
+          {
+            "outcome": "SKIPPED_CAPACITY_OR_DUPLICATE",
+            "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+            "stage": "capacity"
+          }
+        ],
         "symbol": "BCH"
       },
       {
@@ -4043,19 +3783,19 @@
         "decision": "NO_SIGNAL_NOT_SAMPLED",
         "last_stage": "sampling",
         "market_type": "perpetual",
-        "pct24h": -1.988688,
+        "pct24h": -2.061104,
         "provider": "okx-swap",
-        "quote_age_seconds": -28.384,
-        "quote_volume_24h": 5619832.92,
+        "quote_age_seconds": -28.707,
+        "quote_volume_24h": 5577920.36,
         "reason": "predeclared_20_percent_control_sampling",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -1.988688,
+            "pct24h": -2.061104,
             "provider": "okx-swap",
-            "quote_age_seconds": -28.384,
-            "quote_volume_24h": 5619832.92,
+            "quote_age_seconds": -28.707,
+            "quote_volume_24h": 5577920.36,
             "stage": "quote"
           },
           {
@@ -4073,124 +3813,92 @@
         "symbol": "XLM"
       },
       {
-        "decision": "NOT_SCREENED_AFTER_BUDGET",
-        "last_stage": "budget",
+        "candidate_count": 0,
+        "confirmed_arms": [],
+        "decision": "NO_SIGNAL_NOT_SAMPLED",
+        "last_stage": "sampling",
         "market_type": "perpetual",
-        "pct24h": -2.852089,
+        "pct24h": -3.069788,
         "provider": "okx-swap",
-        "quote_age_seconds": -28.738,
-        "quote_volume_24h": 4224609.98,
-        "reason": "requested_new_slots_or_run_capacity_exhausted",
+        "quote_age_seconds": -29.095,
+        "quote_volume_24h": 4217966.38,
+        "reason": "predeclared_20_percent_control_sampling",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -2.852089,
+            "pct24h": -3.069788,
             "provider": "okx-swap",
-            "quote_age_seconds": -28.738,
-            "quote_volume_24h": 4224609.98,
+            "quote_age_seconds": -29.095,
+            "quote_volume_24h": 4217966.38,
             "stage": "quote"
           },
           {
-            "outcome": "NOT_SCREENED_AFTER_BUDGET",
-            "reason": "requested_new_slots_or_run_capacity_exhausted",
-            "stage": "budget"
+            "candidate_count": 0,
+            "confirmed_arms": [],
+            "outcome": "VALID_NO_SIGNAL",
+            "stage": "signal"
+          },
+          {
+            "outcome": "NO_SIGNAL_NOT_SAMPLED",
+            "reason": "predeclared_20_percent_control_sampling",
+            "stage": "sampling"
           }
         ],
         "symbol": "HBAR"
       },
       {
-        "candidate_count": 1,
-        "confirmed_arms": [
-          "RSI-v1"
-        ],
-        "decision": "PAPER_OPEN_CREATED",
-        "horizon_hours": 12,
-        "last_stage": "entry",
+        "decision": "SKIPPED_CAPACITY_OR_DUPLICATE",
+        "last_stage": "capacity",
         "market_type": "perpetual",
-        "pct24h": -1.476726,
+        "pct24h": -1.286174,
         "provider": "okx-swap",
-        "quote_age_seconds": -28.438,
-        "quote_volume_24h": 2121986.09,
-        "record_id": "LAB-119172",
-        "side": "SHORT",
+        "quote_age_seconds": -28.9,
+        "quote_volume_24h": 2130445.84,
+        "reason": "one_per_symbol_slot_or_daily_or_open_cap",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -1.476726,
+            "pct24h": -1.286174,
             "provider": "okx-swap",
-            "quote_age_seconds": -28.438,
-            "quote_volume_24h": 2121986.09,
+            "quote_age_seconds": -28.9,
+            "quote_volume_24h": 2130445.84,
             "stage": "quote"
           },
           {
-            "candidate_count": 1,
-            "confirmed_arms": [
-              "RSI-v1"
-            ],
-            "outcome": "CONFIRMED_SIGNAL",
-            "stage": "signal"
-          },
-          {
-            "horizon_hours": 12,
-            "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119172",
-            "side": "SHORT",
-            "stage": "entry",
-            "strategy": "RSI-v1"
+            "outcome": "SKIPPED_CAPACITY_OR_DUPLICATE",
+            "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+            "stage": "capacity"
           }
         ],
-        "strategy": "RSI-v1",
         "symbol": "SEI"
       },
       {
-        "candidate_count": 3,
-        "confirmed_arms": [
-          "ATRCHAN-v1",
-          "RSITREND-v1",
-          "TREND-v1"
-        ],
-        "decision": "PAPER_OPEN_CREATED",
-        "horizon_hours": 4,
-        "last_stage": "entry",
+        "decision": "SKIPPED_CAPACITY_OR_DUPLICATE",
+        "last_stage": "capacity",
         "market_type": "perpetual",
-        "pct24h": -2.447315,
+        "pct24h": -2.379334,
         "provider": "okx-swap",
-        "quote_age_seconds": -28.334,
-        "quote_volume_24h": 5564104.77,
-        "record_id": "LAB-119162",
-        "side": "SHORT",
+        "quote_age_seconds": -29.696,
+        "quote_volume_24h": 5554262.4,
+        "reason": "one_per_symbol_slot_or_daily_or_open_cap",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -2.447315,
+            "pct24h": -2.379334,
             "provider": "okx-swap",
-            "quote_age_seconds": -28.334,
-            "quote_volume_24h": 5564104.77,
+            "quote_age_seconds": -29.696,
+            "quote_volume_24h": 5554262.4,
             "stage": "quote"
           },
           {
-            "candidate_count": 3,
-            "confirmed_arms": [
-              "ATRCHAN-v1",
-              "RSITREND-v1",
-              "TREND-v1"
-            ],
-            "outcome": "CONFIRMED_SIGNAL",
-            "stage": "signal"
-          },
-          {
-            "horizon_hours": 4,
-            "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119162",
-            "side": "SHORT",
-            "stage": "entry",
-            "strategy": "CTRL-v1"
+            "outcome": "SKIPPED_CAPACITY_OR_DUPLICATE",
+            "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+            "stage": "capacity"
           }
         ],
-        "strategy": "CTRL-v1",
         "symbol": "ICP"
       },
       {
@@ -4199,19 +3907,19 @@
         "decision": "NO_SIGNAL_NOT_SAMPLED",
         "last_stage": "sampling",
         "market_type": "perpetual",
-        "pct24h": -5.405637,
+        "pct24h": -5.407953,
         "provider": "okx-swap",
-        "quote_age_seconds": -28.438,
-        "quote_volume_24h": 9262294.61,
+        "quote_age_seconds": -29.706,
+        "quote_volume_24h": 9226552.33,
         "reason": "predeclared_20_percent_control_sampling",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -5.405637,
+            "pct24h": -5.407953,
             "provider": "okx-swap",
-            "quote_age_seconds": -28.438,
-            "quote_volume_24h": 9262294.61,
+            "quote_age_seconds": -29.706,
+            "quote_volume_24h": 9226552.33,
             "stage": "quote"
           },
           {
@@ -4232,15 +3940,15 @@
         "decision": "QUOTE_REJECTED",
         "last_stage": "quote",
         "provider": "kraken-spot-proxy",
-        "quote_age_seconds": -29.444,
-        "quote_volume_24h": 70835.36,
+        "quote_age_seconds": -30.281,
+        "quote_volume_24h": 70613.01,
         "reason": "LOW_QUOTE_VOLUME",
         "stages": [
           {
             "outcome": "QUOTE_REJECTED",
             "provider": "kraken-spot-proxy",
-            "quote_age_seconds": -29.444,
-            "quote_volume_24h": 70835.36,
+            "quote_age_seconds": -30.281,
+            "quote_volume_24h": 70613.01,
             "reason": "LOW_QUOTE_VOLUME",
             "stage": "quote"
           }
@@ -4248,85 +3956,47 @@
         "symbol": "RUNE"
       },
       {
-        "candidate_count": 3,
-        "confirmed_arms": [
-          "LS-v3",
-          "RSI-v1",
-          "RSITREND-v1"
-        ],
-        "decision": "PAPER_OPEN_CREATED",
-        "horizon_hours": 1,
-        "last_stage": "entry",
+        "decision": "SKIPPED_CAPACITY_OR_DUPLICATE",
+        "last_stage": "capacity",
         "market_type": "perpetual",
-        "pct24h": -1.095072,
+        "pct24h": -1.290323,
         "provider": "okx-swap",
-        "quote_age_seconds": -29.248,
-        "quote_volume_24h": 2440816.89,
-        "record_id": "LAB-119170",
-        "side": "LONG",
+        "quote_age_seconds": -17.204,
+        "quote_volume_24h": 2434925.84,
+        "reason": "one_per_symbol_slot_or_daily_or_open_cap",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -1.095072,
+            "pct24h": -1.290323,
             "provider": "okx-swap",
-            "quote_age_seconds": -29.248,
-            "quote_volume_24h": 2440816.89,
+            "quote_age_seconds": -17.204,
+            "quote_volume_24h": 2434925.84,
             "stage": "quote"
           },
           {
-            "candidate_count": 3,
-            "confirmed_arms": [
-              "LS-v3",
-              "RSI-v1",
-              "RSITREND-v1"
-            ],
-            "outcome": "CONFIRMED_SIGNAL",
-            "stage": "signal"
-          },
-          {
-            "horizon_hours": 1,
-            "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119170",
-            "side": "LONG",
-            "stage": "entry",
-            "strategy": "MR-proxy-v1"
+            "outcome": "SKIPPED_CAPACITY_OR_DUPLICATE",
+            "reason": "one_per_symbol_slot_or_daily_or_open_cap",
+            "stage": "capacity"
           }
         ],
-        "strategy": "MR-proxy-v1",
         "symbol": "JUP"
       },
       {
-        "candidate_count": 0,
-        "confirmed_arms": [],
-        "decision": "NO_SIGNAL_NOT_SAMPLED",
-        "last_stage": "sampling",
-        "market_type": "perpetual",
-        "pct24h": 0.032884,
+        "decision": "QUOTE_REJECTED",
+        "last_stage": "quote",
         "provider": "okx-swap",
-        "quote_age_seconds": -29.243,
-        "quote_volume_24h": 8396265.27,
-        "reason": "predeclared_20_percent_control_sampling",
+        "quote_age_seconds": -30.3,
+        "quote_volume_24h": 8407381.16,
+        "reason": "FUTURE_QUOTE_TIMESTAMP",
         "stages": [
           {
-            "market_type": "perpetual",
-            "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": 0.032884,
+            "outcome": "QUOTE_REJECTED",
             "provider": "okx-swap",
-            "quote_age_seconds": -29.243,
-            "quote_volume_24h": 8396265.27,
+            "quote_age_seconds": -30.3,
+            "quote_volume_24h": 8407381.16,
+            "reason": "FUTURE_QUOTE_TIMESTAMP",
             "stage": "quote"
-          },
-          {
-            "candidate_count": 0,
-            "confirmed_arms": [],
-            "outcome": "VALID_NO_SIGNAL",
-            "stage": "signal"
-          },
-          {
-            "outcome": "NO_SIGNAL_NOT_SAMPLED",
-            "reason": "predeclared_20_percent_control_sampling",
-            "stage": "sampling"
           }
         ],
         "symbol": "SHIB"
@@ -4337,19 +4007,19 @@
         "decision": "NO_SIGNAL_NOT_SAMPLED",
         "last_stage": "sampling",
         "market_type": "perpetual",
-        "pct24h": -3.94052,
+        "pct24h": -3.869048,
         "provider": "okx-swap",
-        "quote_age_seconds": -29.247,
-        "quote_volume_24h": 5169913.06,
+        "quote_age_seconds": -29.705,
+        "quote_volume_24h": 5164295.84,
         "reason": "predeclared_20_percent_control_sampling",
         "stages": [
           {
             "market_type": "perpetual",
             "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -3.94052,
+            "pct24h": -3.869048,
             "provider": "okx-swap",
-            "quote_age_seconds": -29.247,
-            "quote_volume_24h": 5169913.06,
+            "quote_age_seconds": -29.705,
+            "quote_volume_24h": 5164295.84,
             "stage": "quote"
           },
           {
@@ -4370,15 +4040,15 @@
         "decision": "QUOTE_REJECTED",
         "last_stage": "quote",
         "provider": "okx-swap",
-        "quote_age_seconds": -29.246,
-        "quote_volume_24h": 544821.96,
+        "quote_age_seconds": -29.706,
+        "quote_volume_24h": 543909.92,
         "reason": "LOW_QUOTE_VOLUME",
         "stages": [
           {
             "outcome": "QUOTE_REJECTED",
             "provider": "okx-swap",
-            "quote_age_seconds": -29.246,
-            "quote_volume_24h": 544821.96,
+            "quote_age_seconds": -29.706,
+            "quote_volume_24h": 543909.92,
             "reason": "LOW_QUOTE_VOLUME",
             "stage": "quote"
           }
@@ -4389,15 +4059,15 @@
         "decision": "QUOTE_REJECTED",
         "last_stage": "quote",
         "provider": "okx-swap",
-        "quote_age_seconds": -29.74,
-        "quote_volume_24h": 1527040.37,
+        "quote_age_seconds": -29.901,
+        "quote_volume_24h": 1516909.25,
         "reason": "LOW_QUOTE_VOLUME",
         "stages": [
           {
             "outcome": "QUOTE_REJECTED",
             "provider": "okx-swap",
-            "quote_age_seconds": -29.74,
-            "quote_volume_24h": 1527040.37,
+            "quote_age_seconds": -29.901,
+            "quote_volume_24h": 1516909.25,
             "reason": "LOW_QUOTE_VOLUME",
             "stage": "quote"
           }
@@ -4405,63 +4075,37 @@
         "symbol": "POL"
       },
       {
-        "candidate_count": 1,
-        "confirmed_arms": [
-          "RSI-v1"
-        ],
-        "decision": "PAPER_OPEN_CREATED",
-        "horizon_hours": 2,
-        "last_stage": "entry",
-        "market_type": "perpetual",
-        "pct24h": -3.20928,
+        "decision": "QUOTE_REJECTED",
+        "last_stage": "quote",
         "provider": "okx-swap",
-        "quote_age_seconds": -29.537,
-        "quote_volume_24h": 2485475.92,
-        "record_id": "LAB-119160",
-        "side": "SHORT",
+        "quote_age_seconds": -30.6,
+        "quote_volume_24h": 2484235.75,
+        "reason": "FUTURE_QUOTE_TIMESTAMP",
         "stages": [
           {
-            "market_type": "perpetual",
-            "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": -3.20928,
+            "outcome": "QUOTE_REJECTED",
             "provider": "okx-swap",
-            "quote_age_seconds": -29.537,
-            "quote_volume_24h": 2485475.92,
+            "quote_age_seconds": -30.6,
+            "quote_volume_24h": 2484235.75,
+            "reason": "FUTURE_QUOTE_TIMESTAMP",
             "stage": "quote"
-          },
-          {
-            "candidate_count": 1,
-            "confirmed_arms": [
-              "RSI-v1"
-            ],
-            "outcome": "CONFIRMED_SIGNAL",
-            "stage": "signal"
-          },
-          {
-            "horizon_hours": 2,
-            "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119160",
-            "side": "SHORT",
-            "stage": "entry",
-            "strategy": "RSI-v1"
           }
         ],
-        "strategy": "RSI-v1",
         "symbol": "RENDER"
       },
       {
         "decision": "QUOTE_REJECTED",
         "last_stage": "quote",
         "provider": "okx-swap",
-        "quote_age_seconds": -29.533,
-        "quote_volume_24h": 1389626.9,
+        "quote_age_seconds": -30.697,
+        "quote_volume_24h": 1371240.68,
         "reason": "LOW_QUOTE_VOLUME",
         "stages": [
           {
             "outcome": "QUOTE_REJECTED",
             "provider": "okx-swap",
-            "quote_age_seconds": -29.533,
-            "quote_volume_24h": 1389626.9,
+            "quote_age_seconds": -30.697,
+            "quote_volume_24h": 1371240.68,
             "reason": "LOW_QUOTE_VOLUME",
             "stage": "quote"
           }
@@ -4469,73 +4113,55 @@
         "symbol": "STX"
       },
       {
-        "candidate_count": 5,
-        "confirmed_arms": [
-          "ATRCHAN-v1",
-          "RSI-v1",
-          "RSITREND-v1",
-          "TREND-v1",
-          "VOLFADE-v1"
-        ],
-        "decision": "PAPER_OPEN_CREATED",
-        "horizon_hours": 1,
-        "last_stage": "entry",
-        "market_type": "perpetual",
-        "pct24h": 3.934554,
-        "provider": "okx-swap",
-        "quote_age_seconds": -29.734,
-        "quote_volume_24h": 6151807.7,
-        "record_id": "LAB-119159",
-        "side": "SHORT",
-        "stages": [
-          {
-            "market_type": "perpetual",
-            "outcome": "ELIGIBLE_QUOTE",
-            "pct24h": 3.934554,
-            "provider": "okx-swap",
-            "quote_age_seconds": -29.734,
-            "quote_volume_24h": 6151807.7,
-            "stage": "quote"
-          },
-          {
-            "candidate_count": 5,
-            "confirmed_arms": [
-              "ATRCHAN-v1",
-              "RSI-v1",
-              "RSITREND-v1",
-              "TREND-v1",
-              "VOLFADE-v1"
-            ],
-            "outcome": "CONFIRMED_SIGNAL",
-            "stage": "signal"
-          },
-          {
-            "horizon_hours": 1,
-            "outcome": "PAPER_OPEN_CREATED",
-            "record_id": "LAB-119159",
-            "side": "SHORT",
-            "stage": "entry",
-            "strategy": "RSI-v1"
-          }
-        ],
-        "strategy": "RSI-v1",
-        "symbol": "TIA"
-      },
-      {
         "decision": "QUOTE_REJECTED",
         "last_stage": "quote",
         "provider": "okx-swap",
-        "quote_age_seconds": -30.245,
-        "quote_volume_24h": 2487886.92,
+        "quote_age_seconds": -30.796,
+        "quote_volume_24h": 6455357.0,
         "reason": "FUTURE_QUOTE_TIMESTAMP",
         "stages": [
           {
             "outcome": "QUOTE_REJECTED",
             "provider": "okx-swap",
-            "quote_age_seconds": -30.245,
-            "quote_volume_24h": 2487886.92,
+            "quote_age_seconds": -30.796,
+            "quote_volume_24h": 6455357.0,
             "reason": "FUTURE_QUOTE_TIMESTAMP",
             "stage": "quote"
+          }
+        ],
+        "symbol": "TIA"
+      },
+      {
+        "candidate_count": 0,
+        "confirmed_arms": [],
+        "decision": "NO_SIGNAL_NOT_SAMPLED",
+        "last_stage": "sampling",
+        "market_type": "perpetual",
+        "pct24h": -1.747463,
+        "provider": "okx-swap",
+        "quote_age_seconds": -17.885,
+        "quote_volume_24h": 2478874.21,
+        "reason": "predeclared_20_percent_control_sampling",
+        "stages": [
+          {
+            "market_type": "perpetual",
+            "outcome": "ELIGIBLE_QUOTE",
+            "pct24h": -1.747463,
+            "provider": "okx-swap",
+            "quote_age_seconds": -17.885,
+            "quote_volume_24h": 2478874.21,
+            "stage": "quote"
+          },
+          {
+            "candidate_count": 0,
+            "confirmed_arms": [],
+            "outcome": "VALID_NO_SIGNAL",
+            "stage": "signal"
+          },
+          {
+            "outcome": "NO_SIGNAL_NOT_SAMPLED",
+            "reason": "predeclared_20_percent_control_sampling",
+            "stage": "sampling"
           }
         ],
         "symbol": "JTO"
@@ -4544,15 +4170,15 @@
         "decision": "QUOTE_REJECTED",
         "last_stage": "quote",
         "provider": "okx-swap",
-        "quote_age_seconds": -30.439,
-        "quote_volume_24h": 1035941.69,
+        "quote_age_seconds": -30.7,
+        "quote_volume_24h": 1031585.6,
         "reason": "LOW_QUOTE_VOLUME",
         "stages": [
           {
             "outcome": "QUOTE_REJECTED",
             "provider": "okx-swap",
-            "quote_age_seconds": -30.439,
-            "quote_volume_24h": 1035941.69,
+            "quote_age_seconds": -30.7,
+            "quote_volume_24h": 1031585.6,
             "reason": "LOW_QUOTE_VOLUME",
             "stage": "quote"
           }
@@ -4563,15 +4189,15 @@
         "decision": "QUOTE_REJECTED",
         "last_stage": "quote",
         "provider": "okx-swap",
-        "quote_age_seconds": -30.337,
-        "quote_volume_24h": 1181706.08,
+        "quote_age_seconds": -30.692,
+        "quote_volume_24h": 1184253.44,
         "reason": "LOW_QUOTE_VOLUME",
         "stages": [
           {
             "outcome": "QUOTE_REJECTED",
             "provider": "okx-swap",
-            "quote_age_seconds": -30.337,
-            "quote_volume_24h": 1181706.08,
+            "quote_age_seconds": -30.692,
+            "quote_volume_24h": 1184253.44,
             "reason": "LOW_QUOTE_VOLUME",
             "stage": "quote"
           }
@@ -4579,37 +4205,73 @@
         "symbol": "PYTH"
       },
       {
-        "decision": "QUOTE_REJECTED",
-        "last_stage": "quote",
+        "candidate_count": 6,
+        "confirmed_arms": [
+          "ATRCHAN-v1",
+          "BR-v3",
+          "BRREG-v1",
+          "DC-v1",
+          "RSITREND-v1",
+          "TREND-v1"
+        ],
+        "decision": "PAPER_OPEN_CREATED",
+        "horizon_hours": 8,
+        "last_stage": "entry",
+        "market_type": "perpetual",
+        "pct24h": 2.211411,
         "provider": "okx-swap",
-        "quote_age_seconds": -30.236,
-        "quote_volume_24h": 3187358.33,
-        "reason": "FUTURE_QUOTE_TIMESTAMP",
+        "quote_age_seconds": -17.696,
+        "quote_volume_24h": 3228630.16,
+        "record_id": "LAB-119178",
+        "side": "SHORT",
         "stages": [
           {
-            "outcome": "QUOTE_REJECTED",
+            "market_type": "perpetual",
+            "outcome": "ELIGIBLE_QUOTE",
+            "pct24h": 2.211411,
             "provider": "okx-swap",
-            "quote_age_seconds": -30.236,
-            "quote_volume_24h": 3187358.33,
-            "reason": "FUTURE_QUOTE_TIMESTAMP",
+            "quote_age_seconds": -17.696,
+            "quote_volume_24h": 3228630.16,
             "stage": "quote"
+          },
+          {
+            "candidate_count": 6,
+            "confirmed_arms": [
+              "ATRCHAN-v1",
+              "BR-v3",
+              "BRREG-v1",
+              "DC-v1",
+              "RSITREND-v1",
+              "TREND-v1"
+            ],
+            "outcome": "CONFIRMED_SIGNAL",
+            "stage": "signal"
+          },
+          {
+            "horizon_hours": 8,
+            "outcome": "PAPER_OPEN_CREATED",
+            "record_id": "LAB-119178",
+            "side": "SHORT",
+            "stage": "entry",
+            "strategy": "MR-proxy-v1"
           }
         ],
+        "strategy": "MR-proxy-v1",
         "symbol": "LDO"
       },
       {
         "decision": "QUOTE_REJECTED",
         "last_stage": "quote",
         "provider": "okx-swap",
-        "quote_age_seconds": -30.635,
-        "quote_volume_24h": 108170810.88,
+        "quote_age_seconds": -30.694,
+        "quote_volume_24h": 108367271.85,
         "reason": "FUTURE_QUOTE_TIMESTAMP",
         "stages": [
           {
             "outcome": "QUOTE_REJECTED",
             "provider": "okx-swap",
-            "quote_age_seconds": -30.635,
-            "quote_volume_24h": 108170810.88,
+            "quote_age_seconds": -30.694,
+            "quote_volume_24h": 108367271.85,
             "reason": "FUTURE_QUOTE_TIMESTAMP",
             "stage": "quote"
           }
@@ -4620,15 +4282,15 @@
         "decision": "QUOTE_REJECTED",
         "last_stage": "quote",
         "provider": "okx-swap",
-        "quote_age_seconds": -30.742,
-        "quote_volume_24h": 37367510.05,
+        "quote_age_seconds": -31.396,
+        "quote_volume_24h": 36871526.22,
         "reason": "FUTURE_QUOTE_TIMESTAMP",
         "stages": [
           {
             "outcome": "QUOTE_REJECTED",
             "provider": "okx-swap",
-            "quote_age_seconds": -30.742,
-            "quote_volume_24h": 37367510.05,
+            "quote_age_seconds": -31.396,
+            "quote_volume_24h": 36871526.22,
             "reason": "FUTURE_QUOTE_TIMESTAMP",
             "stage": "quote"
           }
@@ -4639,15 +4301,15 @@
         "decision": "QUOTE_REJECTED",
         "last_stage": "quote",
         "provider": "okx-swap",
-        "quote_age_seconds": -30.432,
-        "quote_volume_24h": 693300.84,
+        "quote_age_seconds": -30.699,
+        "quote_volume_24h": 695702.15,
         "reason": "LOW_QUOTE_VOLUME",
         "stages": [
           {
             "outcome": "QUOTE_REJECTED",
             "provider": "okx-swap",
-            "quote_age_seconds": -30.432,
-            "quote_volume_24h": 693300.84,
+            "quote_age_seconds": -30.699,
+            "quote_volume_24h": 695702.15,
             "reason": "LOW_QUOTE_VOLUME",
             "stage": "quote"
           }
@@ -4824,8 +4486,8 @@
     ],
     "training_or_monitoring_returns_used": false,
     "unavailable_confirmed_candle_slots": 0,
-    "utc_day_opens_before_tick": 533,
-    "utc_day_quota_remaining_before_tick": 1217,
+    "utc_day_opens_before_tick": 553,
+    "utc_day_quota_remaining_before_tick": 1197,
     "version": "confirmed-entry-opportunity-v1"
   },
   "entry_safety_policy": {
@@ -4843,7 +4505,7 @@
   "evidence_quality": {
     "distinct_utc_days": 86,
     "eligible_share_of_all_closes": 0.9,
-    "eligible_timely_perpetual_closes": 106888,
+    "eligible_timely_perpetual_closes": 106896,
     "market_breadth": {
       "days_with_all_four_utc_dayparts": 71,
       "days_with_both_up_and_down_regimes": 86,
@@ -5047,7 +4709,7 @@
         {
           "distinct_frozen_strata": 30,
           "distinct_sectors": 9,
-          "eligible_closes": 1070,
+          "eligible_closes": 1073,
           "entry_regimes": [
             "24h_down",
             "24h_up"
@@ -5063,7 +4725,7 @@
         {
           "distinct_frozen_strata": 19,
           "distinct_sectors": 8,
-          "eligible_closes": 250,
+          "eligible_closes": 255,
           "entry_regimes": [
             "24h_down",
             "24h_up"
@@ -5079,7 +4741,7 @@
     "minimum_training_days": 7,
     "note": "Correlated trades/2-day trends do not prove edge; funding, slippage and margin not actual fills",
     "temporal_maturity": {
-      "as_of_utc": "2027-01-01T12:45:47.833088+00:00",
+      "as_of_utc": "2027-01-01T12:55:48.371136+00:00",
       "by_strategy": {
         "ATRCHAN-v1": {
           "additional_bidirectional_regime_days_needed": 0,
@@ -8273,8 +7935,8 @@
           "distinct_entry_utc_days": 82,
           "distinct_iso_weeks": 13,
           "distinct_weekdays": 7,
-          "effective_equally_weighted_day_clusters_upper_bound": 60.84,
-          "eligible_closes": 1198,
+          "effective_equally_weighted_day_clusters_upper_bound": 60.91,
+          "eligible_closes": 1199,
           "first_entry_utc_day": "2026-10-11",
           "four_daypart_breadth_ready": true,
           "four_daypart_breadth_target_days": 6,
@@ -8285,12 +7947,12 @@
           "observed_entry_days_last_7_completed_utc_days": 7,
           "recent_14_calendar_days": {
             "calendar_window_days": 14,
-            "eligible_closes": 211,
+            "eligible_closes": 212,
             "observed_entry_utc_days": 14
           },
           "recent_30_calendar_days": {
             "calendar_window_days": 30,
-            "eligible_closes": 396,
+            "eligible_closes": 397,
             "observed_entry_utc_days": 30
           },
           "recent_30_observed_entry_days": [
@@ -8671,7 +8333,7 @@
               "utc_day": "2026-12-31"
             },
             {
-              "eligible_closes": 5,
+              "eligible_closes": 6,
               "frozen_entry_regimes": [
                 "24h_down"
               ],
@@ -8683,7 +8345,7 @@
           ],
           "recent_7_calendar_days": {
             "calendar_window_days": 7,
-            "eligible_closes": 93,
+            "eligible_closes": 94,
             "observed_entry_utc_days": 7
           },
           "six_hour_bin_day_coverage": {
@@ -8710,7 +8372,7 @@
           "distinct_iso_weeks": 13,
           "distinct_weekdays": 7,
           "effective_equally_weighted_day_clusters_upper_bound": 75.38,
-          "eligible_closes": 24697,
+          "eligible_closes": 24700,
           "first_entry_utc_day": "2026-10-08",
           "four_daypart_breadth_ready": true,
           "four_daypart_breadth_target_days": 6,
@@ -8721,12 +8383,12 @@
           "observed_entry_days_last_7_completed_utc_days": 7,
           "recent_14_calendar_days": {
             "calendar_window_days": 14,
-            "eligible_closes": 4570,
+            "eligible_closes": 4573,
             "observed_entry_utc_days": 14
           },
           "recent_30_calendar_days": {
             "calendar_window_days": 30,
-            "eligible_closes": 9303,
+            "eligible_closes": 9306,
             "observed_entry_utc_days": 30
           },
           "recent_30_observed_entry_days": [
@@ -9122,7 +8784,7 @@
               "utc_day": "2026-12-30"
             },
             {
-              "eligible_closes": 277,
+              "eligible_closes": 278,
               "frozen_entry_regimes": [
                 "24h_down",
                 "24h_up"
@@ -9136,7 +8798,7 @@
               "utc_day": "2026-12-31"
             },
             {
-              "eligible_closes": 105,
+              "eligible_closes": 107,
               "frozen_entry_regimes": [
                 "24h_down",
                 "24h_up"
@@ -9150,7 +8812,7 @@
           ],
           "recent_7_calendar_days": {
             "calendar_window_days": 7,
-            "eligible_closes": 1975,
+            "eligible_closes": 1978,
             "observed_entry_utc_days": 7
           },
           "six_hour_bin_day_coverage": {
@@ -11914,7 +11576,7 @@
           "distinct_iso_weeks": 13,
           "distinct_weekdays": 7,
           "effective_equally_weighted_day_clusters_upper_bound": 66.2,
-          "eligible_closes": 22550,
+          "eligible_closes": 22552,
           "first_entry_utc_day": "2026-10-08",
           "four_daypart_breadth_ready": true,
           "four_daypart_breadth_target_days": 6,
@@ -11925,12 +11587,12 @@
           "observed_entry_days_last_7_completed_utc_days": 7,
           "recent_14_calendar_days": {
             "calendar_window_days": 14,
-            "eligible_closes": 5060,
+            "eligible_closes": 5062,
             "observed_entry_utc_days": 14
           },
           "recent_30_calendar_days": {
             "calendar_window_days": 30,
-            "eligible_closes": 9942,
+            "eligible_closes": 9944,
             "observed_entry_utc_days": 30
           },
           "recent_30_observed_entry_days": [
@@ -12326,7 +11988,7 @@
               "utc_day": "2026-12-30"
             },
             {
-              "eligible_closes": 346,
+              "eligible_closes": 347,
               "frozen_entry_regimes": [
                 "24h_down",
                 "24h_up"
@@ -12340,7 +12002,7 @@
               "utc_day": "2026-12-31"
             },
             {
-              "eligible_closes": 84,
+              "eligible_closes": 85,
               "frozen_entry_regimes": [
                 "24h_down",
                 "24h_up"
@@ -12354,7 +12016,7 @@
           ],
           "recent_7_calendar_days": {
             "calendar_window_days": 7,
-            "eligible_closes": 2069,
+            "eligible_closes": 2071,
             "observed_entry_utc_days": 7
           },
           "six_hour_bin_day_coverage": {
@@ -12381,7 +12043,7 @@
           "distinct_iso_weeks": 13,
           "distinct_weekdays": 7,
           "effective_equally_weighted_day_clusters_upper_bound": 66.35,
-          "eligible_closes": 5057,
+          "eligible_closes": 5058,
           "first_entry_utc_day": "2026-10-08",
           "four_daypart_breadth_ready": true,
           "four_daypart_breadth_target_days": 6,
@@ -12392,12 +12054,12 @@
           "observed_entry_days_last_7_completed_utc_days": 7,
           "recent_14_calendar_days": {
             "calendar_window_days": 14,
-            "eligible_closes": 1097,
+            "eligible_closes": 1098,
             "observed_entry_utc_days": 14
           },
           "recent_30_calendar_days": {
             "calendar_window_days": 30,
-            "eligible_closes": 2162,
+            "eligible_closes": 2163,
             "observed_entry_utc_days": 30
           },
           "recent_30_observed_entry_days": [
@@ -12787,7 +12449,7 @@
               "utc_day": "2026-12-30"
             },
             {
-              "eligible_closes": 62,
+              "eligible_closes": 63,
               "frozen_entry_regimes": [
                 "24h_down",
                 "24h_up"
@@ -12814,7 +12476,7 @@
           ],
           "recent_7_calendar_days": {
             "calendar_window_days": 7,
-            "eligible_closes": 474,
+            "eligible_closes": 475,
             "observed_entry_utc_days": 7
           },
           "six_hour_bin_day_coverage": {
@@ -13293,8 +12955,8 @@
           "distinct_entry_utc_days": 84,
           "distinct_iso_weeks": 13,
           "distinct_weekdays": 7,
-          "effective_equally_weighted_day_clusters_upper_bound": 54.12,
-          "eligible_closes": 6767,
+          "effective_equally_weighted_day_clusters_upper_bound": 54.14,
+          "eligible_closes": 6768,
           "first_entry_utc_day": "2026-10-09",
           "four_daypart_breadth_ready": true,
           "four_daypart_breadth_target_days": 6,
@@ -13305,12 +12967,12 @@
           "observed_entry_days_last_7_completed_utc_days": 7,
           "recent_14_calendar_days": {
             "calendar_window_days": 14,
-            "eligible_closes": 1369,
+            "eligible_closes": 1370,
             "observed_entry_utc_days": 14
           },
           "recent_30_calendar_days": {
             "calendar_window_days": 30,
-            "eligible_closes": 2627,
+            "eligible_closes": 2628,
             "observed_entry_utc_days": 30
           },
           "recent_30_observed_entry_days": [
@@ -13715,24 +13377,25 @@
               "utc_day": "2026-12-31"
             },
             {
-              "eligible_closes": 8,
+              "eligible_closes": 9,
               "frozen_entry_regimes": [
                 "24h_down"
               ],
               "observed_utc_six_hour_bins": [
-                0
+                0,
+                1
               ],
               "utc_day": "2027-01-01"
             }
           ],
           "recent_7_calendar_days": {
             "calendar_window_days": 7,
-            "eligible_closes": 390,
+            "eligible_closes": 391,
             "observed_entry_utc_days": 7
           },
           "six_hour_bin_day_coverage": {
             "00-05_UTC": 80,
-            "06-11_UTC": 81,
+            "06-11_UTC": 82,
             "12-17_UTC": 72,
             "18-23_UTC": 71
           }
@@ -18291,8 +17954,8 @@
         "distinct_entry_utc_days": 86,
         "distinct_iso_weeks": 13,
         "distinct_weekdays": 7,
-        "effective_equally_weighted_day_clusters_upper_bound": 74.74,
-        "eligible_closes": 106888,
+        "effective_equally_weighted_day_clusters_upper_bound": 74.75,
+        "eligible_closes": 106896,
         "first_entry_utc_day": "2026-10-08",
         "four_daypart_breadth_ready": true,
         "four_daypart_breadth_target_days": 6,
@@ -18303,12 +17966,12 @@
         "observed_entry_days_last_7_completed_utc_days": 7,
         "recent_14_calendar_days": {
           "calendar_window_days": 14,
-          "eligible_closes": 16711,
+          "eligible_closes": 16719,
           "observed_entry_utc_days": 14
         },
         "recent_30_calendar_days": {
           "calendar_window_days": 30,
-          "eligible_closes": 32722,
+          "eligible_closes": 32730,
           "observed_entry_utc_days": 30
         },
         "recent_30_observed_entry_days": [
@@ -18704,7 +18367,7 @@
             "utc_day": "2026-12-30"
           },
           {
-            "eligible_closes": 1070,
+            "eligible_closes": 1073,
             "frozen_entry_regimes": [
               "24h_down",
               "24h_up"
@@ -18718,7 +18381,7 @@
             "utc_day": "2026-12-31"
           },
           {
-            "eligible_closes": 250,
+            "eligible_closes": 255,
             "frozen_entry_regimes": [
               "24h_down",
               "24h_up"
@@ -18732,7 +18395,7 @@
         ],
         "recent_7_calendar_days": {
           "calendar_window_days": 7,
-          "eligible_closes": 6870,
+          "eligible_closes": 6878,
           "observed_entry_utc_days": 7
         },
         "six_hour_bin_day_coverage": {
@@ -18749,139 +18412,139 @@
   },
   "fixed_horizon_outcomes": {
     "due_unresolved": 0,
-    "eligible_timely_perpetual_closures": 106888,
+    "eligible_timely_perpetual_closures": 106896,
     "entry_regime": {
       "24h_down": {
-        "active": 226,
+        "active": 222,
         "breakeven": 1,
-        "closed": 67870,
-        "closed_expectancy_R": -0.07405,
-        "closed_net_R": -5025.55663,
-        "closed_net_usd": -753833.49,
-        "eligible_after_friction_day_cluster_lcb_R": -0.139003,
-        "eligible_after_friction_expectancy_R": -0.14299,
-        "eligible_after_friction_net_R": -8775.49267,
+        "closed": 67876,
+        "closed_expectancy_R": -0.07403,
+        "closed_net_R": -5025.03803,
+        "closed_net_usd": -753755.7,
+        "eligible_after_friction_day_cluster_lcb_R": -0.138843,
+        "eligible_after_friction_expectancy_R": -0.14298,
+        "eligible_after_friction_net_R": -8775.45203,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 86,
-        "eligible_timely_perpetual_closed": 61370,
-        "eligible_timely_perpetual_expectancy_R": -0.07191,
-        "eligible_timely_perpetual_net_R": -4413.15924,
+        "eligible_timely_perpetual_closed": 61376,
+        "eligible_timely_perpetual_expectancy_R": -0.0719,
+        "eligible_timely_perpetual_net_R": -4412.64063,
         "eligible_timely_perpetual_share": 0.9042,
-        "eligible_timely_perpetual_win_rate": 0.4636,
+        "eligible_timely_perpetual_win_rate": 0.4637,
         "late_closes": 6467,
         "late_share_of_closed": 0.0953,
-        "losses": 36261,
-        "opened": 68096,
-        "timely_closes": 61403,
+        "losses": 36262,
+        "opened": 68098,
+        "timely_closes": 61409,
         "win_rate": 0.4657,
-        "wins": 31608
+        "wins": 31613
       },
       "24h_up": {
-        "active": 65,
+        "active": 64,
         "breakeven": 0,
-        "closed": 50901,
-        "closed_expectancy_R": -0.06403,
-        "closed_net_R": -3259.41151,
-        "closed_net_usd": -488911.73,
-        "eligible_after_friction_day_cluster_lcb_R": -0.123515,
-        "eligible_after_friction_expectancy_R": -0.13041,
-        "eligible_after_friction_net_R": -5935.91644,
+        "closed": 50903,
+        "closed_expectancy_R": -0.064,
+        "closed_net_R": -3257.67717,
+        "closed_net_usd": -488651.58,
+        "eligible_after_friction_day_cluster_lcb_R": -0.123503,
+        "eligible_after_friction_expectancy_R": -0.13037,
+        "eligible_after_friction_net_R": -5934.42019,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 86,
-        "eligible_timely_perpetual_closed": 45518,
-        "eligible_timely_perpetual_expectancy_R": -0.0607,
-        "eligible_timely_perpetual_net_R": -2763.03565,
+        "eligible_timely_perpetual_closed": 45520,
+        "eligible_timely_perpetual_expectancy_R": -0.06066,
+        "eligible_timely_perpetual_net_R": -2761.3013,
         "eligible_timely_perpetual_share": 0.8942,
         "eligible_timely_perpetual_win_rate": 0.4682,
         "late_closes": 5270,
         "late_share_of_closed": 0.1035,
         "losses": 27121,
-        "opened": 50966,
-        "timely_closes": 45631,
+        "opened": 50967,
+        "timely_closes": 45633,
         "win_rate": 0.4672,
-        "wins": 23780
+        "wins": 23782
       }
     },
     "entry_utc_daypart": {
       "00-05 UTC": {
-        "active": 93,
+        "active": 89,
         "breakeven": 1,
-        "closed": 35309,
-        "closed_expectancy_R": -0.05785,
-        "closed_net_R": -2042.65173,
-        "closed_net_usd": -306397.76,
-        "eligible_after_friction_day_cluster_lcb_R": -0.151675,
-        "eligible_after_friction_expectancy_R": -0.13063,
-        "eligible_after_friction_net_R": -4185.92328,
+        "closed": 35313,
+        "closed_expectancy_R": -0.05787,
+        "closed_net_R": -2043.50154,
+        "closed_net_usd": -306525.23,
+        "eligible_after_friction_day_cluster_lcb_R": -0.151578,
+        "eligible_after_friction_expectancy_R": -0.13065,
+        "eligible_after_friction_net_R": -4187.09743,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 86,
-        "eligible_timely_perpetual_closed": 32045,
-        "eligible_timely_perpetual_expectancy_R": -0.06067,
-        "eligible_timely_perpetual_net_R": -1944.25678,
+        "eligible_timely_perpetual_closed": 32049,
+        "eligible_timely_perpetual_expectancy_R": -0.06069,
+        "eligible_timely_perpetual_net_R": -1945.10658,
         "eligible_timely_perpetual_share": 0.9076,
-        "eligible_timely_perpetual_win_rate": 0.4641,
+        "eligible_timely_perpetual_win_rate": 0.4642,
         "late_closes": 3223,
         "late_share_of_closed": 0.0913,
-        "losses": 18839,
+        "losses": 18840,
         "opened": 35402,
-        "timely_closes": 32086,
-        "win_rate": 0.4664,
-        "wins": 16469
+        "timely_closes": 32090,
+        "win_rate": 0.4665,
+        "wins": 16472
       },
       "06-11 UTC": {
-        "active": 47,
+        "active": 46,
         "breakeven": 0,
-        "closed": 32144,
-        "closed_expectancy_R": -0.06878,
-        "closed_net_R": -2210.93278,
-        "closed_net_usd": -331639.92,
-        "eligible_after_friction_day_cluster_lcb_R": -0.144687,
-        "eligible_after_friction_expectancy_R": -0.13309,
-        "eligible_after_friction_net_R": -3813.13799,
+        "closed": 32145,
+        "closed_expectancy_R": -0.06877,
+        "closed_net_R": -2210.69958,
+        "closed_net_usd": -331604.94,
+        "eligible_after_friction_day_cluster_lcb_R": -0.144361,
+        "eligible_after_friction_expectancy_R": -0.13308,
+        "eligible_after_friction_net_R": -3812.96222,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 83,
-        "eligible_timely_perpetual_closed": 28651,
-        "eligible_timely_perpetual_expectancy_R": -0.06308,
-        "eligible_timely_perpetual_net_R": -1807.43716,
+        "eligible_timely_perpetual_closed": 28652,
+        "eligible_timely_perpetual_expectancy_R": -0.06307,
+        "eligible_timely_perpetual_net_R": -1807.20396,
         "eligible_timely_perpetual_share": 0.8913,
         "eligible_timely_perpetual_win_rate": 0.4611,
         "late_closes": 3454,
         "late_share_of_closed": 0.1075,
         "losses": 17315,
         "opened": 32191,
-        "timely_closes": 28690,
+        "timely_closes": 28691,
         "win_rate": 0.4613,
-        "wins": 14829
+        "wins": 14830
       },
       "12-17 UTC": {
         "active": 127,
         "breakeven": 0,
-        "closed": 29950,
-        "closed_expectancy_R": -0.05251,
-        "closed_net_R": -1572.63669,
-        "closed_net_usd": -235895.5,
-        "eligible_after_friction_day_cluster_lcb_R": -0.140228,
-        "eligible_after_friction_expectancy_R": -0.12425,
-        "eligible_after_friction_net_R": -3333.87739,
+        "closed": 29953,
+        "closed_expectancy_R": -0.05241,
+        "closed_net_R": -1569.76713,
+        "closed_net_usd": -235465.07,
+        "eligible_after_friction_day_cluster_lcb_R": -0.140172,
+        "eligible_after_friction_expectancy_R": -0.12414,
+        "eligible_after_friction_net_R": -3331.34213,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 80,
-        "eligible_timely_perpetual_closed": 26833,
-        "eligible_timely_perpetual_expectancy_R": -0.05304,
-        "eligible_timely_perpetual_net_R": -1423.18553,
+        "eligible_timely_perpetual_closed": 26836,
+        "eligible_timely_perpetual_expectancy_R": -0.05293,
+        "eligible_timely_perpetual_net_R": -1420.31597,
         "eligible_timely_perpetual_share": 0.8959,
-        "eligible_timely_perpetual_win_rate": 0.4737,
+        "eligible_timely_perpetual_win_rate": 0.4738,
         "late_closes": 3078,
         "late_share_of_closed": 0.1028,
         "losses": 15728,
-        "opened": 30077,
-        "timely_closes": 26872,
+        "opened": 30080,
+        "timely_closes": 26875,
         "win_rate": 0.4749,
-        "wins": 14222
+        "wins": 14225
       },
       "18-23 UTC": {
         "active": 24,
@@ -18910,65 +18573,65 @@
         "wins": 9868
       }
     },
-    "evaluation_next_24_hours": 290,
-    "evaluation_next_hour": 59,
+    "evaluation_next_24_hours": 286,
+    "evaluation_next_hour": 63,
     "exit_policy": "first fresh same-venue observed ticker at/after due time; NO stop-loss or take-profit",
     "exposure_note": "Sum of overlapping virtual research notionals; NOT deployable capital or portfolio equity.",
     "horizon_hours": {
       "1": {
-        "active": 30,
+        "active": 29,
         "breakeven": 0,
-        "closed": 28771,
-        "closed_expectancy_R": -0.07113,
-        "closed_net_R": -2046.38039,
-        "closed_net_usd": -306957.06,
-        "eligible_after_friction_day_cluster_lcb_R": -0.177634,
-        "eligible_after_friction_expectancy_R": -0.13881,
-        "eligible_after_friction_net_R": -3687.06506,
+        "closed": 28772,
+        "closed_expectancy_R": -0.07112,
+        "closed_net_R": -2046.14719,
+        "closed_net_usd": -306922.08,
+        "eligible_after_friction_day_cluster_lcb_R": -0.177613,
+        "eligible_after_friction_expectancy_R": -0.1388,
+        "eligible_after_friction_net_R": -3686.88928,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 80,
-        "eligible_timely_perpetual_closed": 26562,
-        "eligible_timely_perpetual_expectancy_R": -0.06839,
-        "eligible_timely_perpetual_net_R": -1816.67557,
+        "eligible_timely_perpetual_closed": 26563,
+        "eligible_timely_perpetual_expectancy_R": -0.06838,
+        "eligible_timely_perpetual_net_R": -1816.44238,
         "eligible_timely_perpetual_share": 0.9232,
         "eligible_timely_perpetual_win_rate": 0.4351,
         "late_closes": 2150,
         "late_share_of_closed": 0.0747,
         "losses": 16210,
         "opened": 28801,
-        "timely_closes": 26621,
+        "timely_closes": 26622,
         "win_rate": 0.4366,
-        "wins": 12561
+        "wins": 12562
       },
       "12": {
-        "active": 71,
+        "active": 70,
         "breakeven": 0,
-        "closed": 16755,
-        "closed_expectancy_R": -0.06977,
-        "closed_net_R": -1168.95968,
-        "closed_net_usd": -175343.95,
-        "eligible_after_friction_day_cluster_lcb_R": -0.136355,
-        "eligible_after_friction_expectancy_R": -0.12865,
-        "eligible_after_friction_net_R": -1919.66772,
+        "closed": 16756,
+        "closed_expectancy_R": -0.07012,
+        "closed_net_R": -1174.99837,
+        "closed_net_usd": -176249.76,
+        "eligible_after_friction_day_cluster_lcb_R": -0.138381,
+        "eligible_after_friction_expectancy_R": -0.12905,
+        "eligible_after_friction_net_R": -1925.8207,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 85,
-        "eligible_timely_perpetual_closed": 14922,
-        "eligible_timely_perpetual_expectancy_R": -0.05778,
-        "eligible_timely_perpetual_net_R": -862.21174,
+        "eligible_timely_perpetual_closed": 14923,
+        "eligible_timely_perpetual_expectancy_R": -0.05818,
+        "eligible_timely_perpetual_net_R": -868.25043,
         "eligible_timely_perpetual_share": 0.8906,
-        "eligible_timely_perpetual_win_rate": 0.4883,
+        "eligible_timely_perpetual_win_rate": 0.4882,
         "late_closes": 1822,
         "late_share_of_closed": 0.1087,
-        "losses": 8594,
+        "losses": 8595,
         "opened": 16826,
-        "timely_closes": 14933,
-        "win_rate": 0.4871,
+        "timely_closes": 14934,
+        "win_rate": 0.487,
         "wins": 8161
       },
       "2": {
-        "active": 21,
+        "active": 23,
         "breakeven": 0,
         "closed": 22293,
         "closed_expectancy_R": -0.05933,
@@ -18988,36 +18651,36 @@
         "late_closes": 2441,
         "late_share_of_closed": 0.1095,
         "losses": 12013,
-        "opened": 22314,
+        "opened": 22316,
         "timely_closes": 19852,
         "win_rate": 0.4611,
         "wins": 10280
       },
       "24": {
-        "active": 110,
+        "active": 107,
         "breakeven": 0,
-        "closed": 13602,
-        "closed_expectancy_R": -0.08197,
-        "closed_net_R": -1115.02188,
-        "closed_net_usd": -167253.28,
-        "eligible_after_friction_day_cluster_lcb_R": -0.163961,
-        "eligible_after_friction_expectancy_R": -0.16185,
-        "eligible_after_friction_net_R": -1981.32017,
+        "closed": 13605,
+        "closed_expectancy_R": -0.08175,
+        "closed_net_R": -1112.15232,
+        "closed_net_usd": -166822.85,
+        "eligible_after_friction_day_cluster_lcb_R": -0.163996,
+        "eligible_after_friction_expectancy_R": -0.1616,
+        "eligible_after_friction_net_R": -1978.78491,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 85,
-        "eligible_timely_perpetual_closed": 12242,
-        "eligible_timely_perpetual_expectancy_R": -0.09166,
-        "eligible_timely_perpetual_net_R": -1122.08579,
+        "eligible_timely_perpetual_closed": 12245,
+        "eligible_timely_perpetual_expectancy_R": -0.0914,
+        "eligible_timely_perpetual_net_R": -1119.21623,
         "eligible_timely_perpetual_share": 0.9,
-        "eligible_timely_perpetual_win_rate": 0.4882,
+        "eligible_timely_perpetual_win_rate": 0.4883,
         "late_closes": 1355,
         "late_share_of_closed": 0.0996,
         "losses": 6953,
         "opened": 13712,
-        "timely_closes": 12247,
-        "win_rate": 0.4888,
-        "wins": 6649
+        "timely_closes": 12250,
+        "win_rate": 0.4889,
+        "wins": 6652
       },
       "4": {
         "active": 21,
@@ -19046,58 +18709,58 @@
         "wins": 9265
       },
       "8": {
-        "active": 38,
+        "active": 36,
         "breakeven": 1,
-        "closed": 17784,
-        "closed_expectancy_R": -0.0864,
-        "closed_net_R": -1536.49477,
-        "closed_net_usd": -230474.22,
-        "eligible_after_friction_day_cluster_lcb_R": -0.146874,
-        "eligible_after_friction_expectancy_R": -0.1504,
-        "eligible_after_friction_net_R": -2390.86048,
+        "closed": 17787,
+        "closed_expectancy_R": -0.08609,
+        "closed_net_R": -1531.30588,
+        "closed_net_usd": -229695.88,
+        "eligible_after_friction_day_cluster_lcb_R": -0.144373,
+        "eligible_after_friction_expectancy_R": -0.15006,
+        "eligible_after_friction_net_R": -2385.88164,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 85,
-        "eligible_timely_perpetual_closed": 15897,
-        "eligible_timely_perpetual_expectancy_R": -0.07971,
-        "eligible_timely_perpetual_net_R": -1267.07082,
+        "eligible_timely_perpetual_closed": 15900,
+        "eligible_timely_perpetual_expectancy_R": -0.07936,
+        "eligible_timely_perpetual_net_R": -1261.88194,
         "eligible_timely_perpetual_share": 0.8939,
-        "eligible_timely_perpetual_win_rate": 0.4775,
+        "eligible_timely_perpetual_win_rate": 0.4776,
         "late_closes": 1870,
-        "late_share_of_closed": 0.1052,
+        "late_share_of_closed": 0.1051,
         "losses": 9311,
-        "opened": 17822,
-        "timely_closes": 15914,
-        "win_rate": 0.4764,
-        "wins": 8472
+        "opened": 17823,
+        "timely_closes": 15917,
+        "win_rate": 0.4765,
+        "wins": 8475
       }
     },
     "market_type": {
       "perpetual": {
-        "active": 291,
+        "active": 286,
         "breakeven": 1,
-        "closed": 118616,
-        "closed_expectancy_R": -0.06954,
-        "closed_net_R": -8248.26046,
-        "closed_net_usd": -1237239.07,
-        "eligible_after_friction_day_cluster_lcb_R": -0.13518,
-        "eligible_after_friction_expectancy_R": -0.13763,
-        "eligible_after_friction_net_R": -14711.40911,
+        "closed": 118624,
+        "closed_expectancy_R": -0.06951,
+        "closed_net_R": -8246.00751,
+        "closed_net_usd": -1236901.13,
+        "eligible_after_friction_day_cluster_lcb_R": -0.135063,
+        "eligible_after_friction_expectancy_R": -0.13761,
+        "eligible_after_friction_net_R": -14709.87222,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 86,
-        "eligible_timely_perpetual_closed": 106888,
-        "eligible_timely_perpetual_expectancy_R": -0.06714,
-        "eligible_timely_perpetual_net_R": -7176.19488,
+        "eligible_timely_perpetual_closed": 106896,
+        "eligible_timely_perpetual_expectancy_R": -0.06711,
+        "eligible_timely_perpetual_net_R": -7173.94194,
         "eligible_timely_perpetual_share": 0.9011,
         "eligible_timely_perpetual_win_rate": 0.4656,
         "late_closes": 11728,
         "late_share_of_closed": 0.0989,
-        "losses": 63292,
-        "opened": 118907,
-        "timely_closes": 106888,
+        "losses": 63293,
+        "opened": 118910,
+        "timely_closes": 106896,
         "win_rate": 0.4664,
-        "wins": 55323
+        "wins": 55330
       },
       "spot_proxy": {
         "active": 0,
@@ -19131,59 +18794,59 @@
     "selection_note": "Regime/daypart labels frozen at entry, descriptive and correlated. Post-friction scores include frozen stress when present, otherwise a predeclared 0.12% extra-cost legacy haircut. Day-cluster LCB uses clipped day-mean R; positive screening cannot promote an edge.",
     "side": {
       "LONG": {
-        "active": 142,
+        "active": 139,
         "breakeven": 1,
-        "closed": 57606,
-        "closed_expectancy_R": -0.20415,
-        "closed_net_R": -11760.08415,
-        "closed_net_usd": -1764012.62,
-        "eligible_after_friction_day_cluster_lcb_R": -0.299994,
-        "eligible_after_friction_expectancy_R": -0.26724,
-        "eligible_after_friction_net_R": -13858.7278,
+        "closed": 57609,
+        "closed_expectancy_R": -0.20405,
+        "closed_net_R": -11754.89526,
+        "closed_net_usd": -1763234.29,
+        "eligible_after_friction_day_cluster_lcb_R": -0.299714,
+        "eligible_after_friction_expectancy_R": -0.26713,
+        "eligible_after_friction_net_R": -13853.74896,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 86,
-        "eligible_timely_perpetual_closed": 51858,
-        "eligible_timely_perpetual_expectancy_R": -0.19639,
-        "eligible_timely_perpetual_net_R": -10184.17777,
+        "eligible_timely_perpetual_closed": 51861,
+        "eligible_timely_perpetual_expectancy_R": -0.19627,
+        "eligible_timely_perpetual_net_R": -10178.98888,
         "eligible_timely_perpetual_share": 0.9002,
         "eligible_timely_perpetual_win_rate": 0.4253,
         "late_closes": 5673,
         "late_share_of_closed": 0.0985,
         "losses": 33038,
         "opened": 57748,
-        "timely_closes": 51933,
+        "timely_closes": 51936,
         "win_rate": 0.4265,
-        "wins": 24567
+        "wins": 24570
       },
       "SHORT": {
-        "active": 149,
+        "active": 147,
         "breakeven": 0,
-        "closed": 61165,
-        "closed_expectancy_R": 0.05682,
-        "closed_net_R": 3475.116,
-        "closed_net_usd": 521267.4,
-        "eligible_after_friction_day_cluster_lcb_R": -0.083516,
-        "eligible_after_friction_expectancy_R": -0.01549,
-        "eligible_after_friction_net_R": -852.68131,
+        "closed": 61170,
+        "closed_expectancy_R": 0.05676,
+        "closed_net_R": 3472.18006,
+        "closed_net_usd": 520827.01,
+        "eligible_after_friction_day_cluster_lcb_R": -0.083871,
+        "eligible_after_friction_expectancy_R": -0.01556,
+        "eligible_after_friction_net_R": -856.12326,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 86,
-        "eligible_timely_perpetual_closed": 55030,
-        "eligible_timely_perpetual_expectancy_R": 0.05466,
-        "eligible_timely_perpetual_net_R": 3007.98289,
+        "eligible_timely_perpetual_closed": 55035,
+        "eligible_timely_perpetual_expectancy_R": 0.0546,
+        "eligible_timely_perpetual_net_R": 3005.04695,
         "eligible_timely_perpetual_share": 0.8997,
         "eligible_timely_perpetual_win_rate": 0.5035,
         "late_closes": 6064,
         "late_share_of_closed": 0.0991,
-        "losses": 30344,
-        "opened": 61314,
-        "timely_closes": 55101,
+        "losses": 30345,
+        "opened": 61317,
+        "timely_closes": 55106,
         "win_rate": 0.5039,
-        "wins": 30821
+        "wins": 30825
       }
     },
-    "simultaneous_open_research_notional_usd": 2910000.0,
+    "simultaneous_open_research_notional_usd": 2860000.0,
     "strategy": {
       "ATRCHAN-v1": {
         "active": 0,
@@ -19368,56 +19031,56 @@
         "wins": 357
       },
       "CROSS-v1": {
-        "active": 4,
+        "active": 3,
         "breakeven": 0,
-        "closed": 1313,
-        "closed_expectancy_R": -0.18758,
-        "closed_net_R": -246.28877,
-        "closed_net_usd": -36943.32,
-        "eligible_after_friction_day_cluster_lcb_R": -0.225781,
-        "eligible_after_friction_expectancy_R": -0.23357,
-        "eligible_after_friction_net_R": -279.81985,
+        "closed": 1314,
+        "closed_expectancy_R": -0.1863,
+        "closed_net_R": -244.7937,
+        "closed_net_usd": -36719.06,
+        "eligible_after_friction_day_cluster_lcb_R": -0.222479,
+        "eligible_after_friction_expectancy_R": -0.23218,
+        "eligible_after_friction_net_R": -278.38978,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 82,
-        "eligible_timely_perpetual_closed": 1198,
-        "eligible_timely_perpetual_expectancy_R": -0.16427,
-        "eligible_timely_perpetual_net_R": -196.80118,
-        "eligible_timely_perpetual_share": 0.9124,
-        "eligible_timely_perpetual_win_rate": 0.4516,
+        "eligible_timely_perpetual_closed": 1199,
+        "eligible_timely_perpetual_expectancy_R": -0.16289,
+        "eligible_timely_perpetual_net_R": -195.30611,
+        "eligible_timely_perpetual_share": 0.9125,
+        "eligible_timely_perpetual_win_rate": 0.452,
         "late_closes": 115,
-        "late_share_of_closed": 0.0876,
+        "late_share_of_closed": 0.0875,
         "losses": 723,
         "opened": 1317,
-        "timely_closes": 1198,
-        "win_rate": 0.4494,
-        "wins": 590
+        "timely_closes": 1199,
+        "win_rate": 0.4498,
+        "wins": 591
       },
       "CTRL-v1": {
-        "active": 82,
+        "active": 80,
         "breakeven": 0,
-        "closed": 27831,
-        "closed_expectancy_R": -0.05483,
-        "closed_net_R": -1525.95003,
-        "closed_net_usd": -228892.5,
-        "eligible_after_friction_day_cluster_lcb_R": -0.15222,
-        "eligible_after_friction_expectancy_R": -0.1242,
-        "eligible_after_friction_net_R": -3067.39107,
+        "closed": 27834,
+        "closed_expectancy_R": -0.05491,
+        "closed_net_R": -1528.40666,
+        "closed_net_usd": -229261.0,
+        "eligible_after_friction_day_cluster_lcb_R": -0.152215,
+        "eligible_after_friction_expectancy_R": -0.1243,
+        "eligible_after_friction_net_R": -3070.13804,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 86,
-        "eligible_timely_perpetual_closed": 24697,
-        "eligible_timely_perpetual_expectancy_R": -0.05287,
-        "eligible_timely_perpetual_net_R": -1305.70675,
+        "eligible_timely_perpetual_closed": 24700,
+        "eligible_timely_perpetual_expectancy_R": -0.05296,
+        "eligible_timely_perpetual_net_R": -1308.16338,
         "eligible_timely_perpetual_share": 0.8874,
         "eligible_timely_perpetual_win_rate": 0.4672,
         "late_closes": 3094,
         "late_share_of_closed": 0.1112,
-        "losses": 14794,
-        "opened": 27913,
-        "timely_closes": 24737,
-        "win_rate": 0.4684,
-        "wins": 13037
+        "losses": 14795,
+        "opened": 27914,
+        "timely_closes": 24740,
+        "win_rate": 0.4685,
+        "wins": 13039
       },
       "DC-v1": {
         "active": 0,
@@ -19576,56 +19239,56 @@
         "wins": 2659
       },
       "MR-proxy-v1": {
-        "active": 67,
+        "active": 66,
         "breakeven": 0,
-        "closed": 25349,
-        "closed_expectancy_R": -0.04851,
-        "closed_net_R": -1229.74073,
-        "closed_net_usd": -184461.11,
-        "eligible_after_friction_day_cluster_lcb_R": -0.136077,
-        "eligible_after_friction_expectancy_R": -0.11386,
-        "eligible_after_friction_net_R": -2567.48213,
+        "closed": 25351,
+        "closed_expectancy_R": -0.04843,
+        "closed_net_R": -1227.79835,
+        "closed_net_usd": -184169.75,
+        "eligible_after_friction_day_cluster_lcb_R": -0.135924,
+        "eligible_after_friction_expectancy_R": -0.11377,
+        "eligible_after_friction_net_R": -2565.71147,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 86,
-        "eligible_timely_perpetual_closed": 22550,
-        "eligible_timely_perpetual_expectancy_R": -0.04208,
-        "eligible_timely_perpetual_net_R": -948.91276,
+        "eligible_timely_perpetual_closed": 22552,
+        "eligible_timely_perpetual_expectancy_R": -0.04199,
+        "eligible_timely_perpetual_net_R": -946.97037,
         "eligible_timely_perpetual_share": 0.8896,
-        "eligible_timely_perpetual_win_rate": 0.4646,
+        "eligible_timely_perpetual_win_rate": 0.4647,
         "late_closes": 2748,
         "late_share_of_closed": 0.1084,
         "losses": 13588,
-        "opened": 25416,
-        "timely_closes": 22601,
+        "opened": 25417,
+        "timely_closes": 22603,
         "win_rate": 0.464,
-        "wins": 11761
+        "wins": 11763
       },
       "MR-v3": {
-        "active": 18,
+        "active": 17,
         "breakeven": 0,
-        "closed": 5695,
-        "closed_expectancy_R": -0.00429,
-        "closed_net_R": -24.44581,
-        "closed_net_usd": -3666.87,
-        "eligible_after_friction_day_cluster_lcb_R": -0.091817,
-        "eligible_after_friction_expectancy_R": -0.06314,
-        "eligible_after_friction_net_R": -319.31449,
+        "closed": 5696,
+        "closed_expectancy_R": -0.00411,
+        "closed_net_R": -23.40689,
+        "closed_net_usd": -3511.03,
+        "eligible_after_friction_day_cluster_lcb_R": -0.091544,
+        "eligible_after_friction_expectancy_R": -0.06295,
+        "eligible_after_friction_net_R": -318.40714,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 86,
-        "eligible_timely_perpetual_closed": 5057,
-        "eligible_timely_perpetual_expectancy_R": 0.00881,
-        "eligible_timely_perpetual_net_R": 44.57377,
+        "eligible_timely_perpetual_closed": 5058,
+        "eligible_timely_perpetual_expectancy_R": 0.00902,
+        "eligible_timely_perpetual_net_R": 45.61269,
         "eligible_timely_perpetual_share": 0.888,
-        "eligible_timely_perpetual_win_rate": 0.4971,
+        "eligible_timely_perpetual_win_rate": 0.4972,
         "late_closes": 638,
         "late_share_of_closed": 0.112,
         "losses": 2873,
         "opened": 5713,
-        "timely_closes": 5057,
-        "win_rate": 0.4955,
-        "wins": 2822
+        "timely_closes": 5058,
+        "win_rate": 0.4956,
+        "wins": 2823
       },
       "RANGE-v1": {
         "active": 14,
@@ -19656,28 +19319,28 @@
       "RSI-v1": {
         "active": 29,
         "breakeven": 0,
-        "closed": 7536,
-        "closed_expectancy_R": 0.04275,
-        "closed_net_R": 322.18683,
-        "closed_net_usd": 48328.02,
-        "eligible_after_friction_day_cluster_lcb_R": -0.152196,
-        "eligible_after_friction_expectancy_R": -0.02487,
-        "eligible_after_friction_net_R": -168.28422,
+        "closed": 7537,
+        "closed_expectancy_R": 0.04278,
+        "closed_net_R": 322.42003,
+        "closed_net_usd": 48363.0,
+        "eligible_after_friction_day_cluster_lcb_R": -0.152488,
+        "eligible_after_friction_expectancy_R": -0.02484,
+        "eligible_after_friction_net_R": -168.10845,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 84,
-        "eligible_timely_perpetual_closed": 6767,
-        "eligible_timely_perpetual_expectancy_R": 0.04773,
-        "eligible_timely_perpetual_net_R": 323.01046,
+        "eligible_timely_perpetual_closed": 6768,
+        "eligible_timely_perpetual_expectancy_R": 0.04776,
+        "eligible_timely_perpetual_net_R": 323.24366,
         "eligible_timely_perpetual_share": 0.898,
-        "eligible_timely_perpetual_win_rate": 0.4995,
+        "eligible_timely_perpetual_win_rate": 0.4996,
         "late_closes": 769,
         "late_share_of_closed": 0.102,
         "losses": 3785,
-        "opened": 7565,
-        "timely_closes": 6767,
-        "win_rate": 0.4977,
-        "wins": 3751
+        "opened": 7566,
+        "timely_closes": 6768,
+        "win_rate": 0.4978,
+        "wins": 3752
       },
       "RSIREC-v1": {
         "active": 12,
@@ -20020,7 +19683,7 @@
         "wins": 1067
       },
       "APT": {
-        "active": 7,
+        "active": 8,
         "breakeven": 0,
         "closed": 2829,
         "closed_expectancy_R": -0.02727,
@@ -20040,7 +19703,7 @@
         "late_closes": 281,
         "late_share_of_closed": 0.0993,
         "losses": 1454,
-        "opened": 2836,
+        "opened": 2837,
         "timely_closes": 2548,
         "win_rate": 0.486,
         "wins": 1375
@@ -20332,7 +19995,7 @@
         "wins": 40
       },
       "ETC": {
-        "active": 5,
+        "active": 6,
         "breakeven": 0,
         "closed": 2726,
         "closed_expectancy_R": -0.08313,
@@ -20352,7 +20015,7 @@
         "late_closes": 251,
         "late_share_of_closed": 0.0921,
         "losses": 1469,
-        "opened": 2731,
+        "opened": 2732,
         "timely_closes": 2475,
         "win_rate": 0.4611,
         "wins": 1257
@@ -20514,108 +20177,108 @@
         "wins": 1458
       },
       "JTO": {
-        "active": 5,
+        "active": 4,
         "breakeven": 0,
-        "closed": 2433,
-        "closed_expectancy_R": -0.08065,
-        "closed_net_R": -196.22394,
-        "closed_net_usd": -29433.59,
-        "eligible_after_friction_day_cluster_lcb_R": -0.209888,
-        "eligible_after_friction_expectancy_R": -0.17025,
-        "eligible_after_friction_net_R": -378.29011,
+        "closed": 2434,
+        "closed_expectancy_R": -0.08015,
+        "closed_net_R": -195.08873,
+        "closed_net_usd": -29263.31,
+        "eligible_after_friction_day_cluster_lcb_R": -0.209575,
+        "eligible_after_friction_expectancy_R": -0.1697,
+        "eligible_after_friction_net_R": -377.2511,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 78,
-        "eligible_timely_perpetual_closed": 2222,
-        "eligible_timely_perpetual_expectancy_R": -0.06975,
-        "eligible_timely_perpetual_net_R": -154.98808,
+        "eligible_timely_perpetual_closed": 2223,
+        "eligible_timely_perpetual_expectancy_R": -0.06921,
+        "eligible_timely_perpetual_net_R": -153.85287,
         "eligible_timely_perpetual_share": 0.9133,
-        "eligible_timely_perpetual_win_rate": 0.4608,
+        "eligible_timely_perpetual_win_rate": 0.4611,
         "late_closes": 211,
         "late_share_of_closed": 0.0867,
         "losses": 1305,
         "opened": 2438,
-        "timely_closes": 2222,
-        "win_rate": 0.4636,
-        "wins": 1128
+        "timely_closes": 2223,
+        "win_rate": 0.4638,
+        "wins": 1129
       },
       "JUP": {
-        "active": 9,
+        "active": 8,
         "breakeven": 0,
-        "closed": 2500,
-        "closed_expectancy_R": -0.0772,
-        "closed_net_R": -193.00756,
-        "closed_net_usd": -28951.13,
-        "eligible_after_friction_day_cluster_lcb_R": -0.183578,
-        "eligible_after_friction_expectancy_R": -0.15314,
-        "eligible_after_friction_net_R": -340.57824,
+        "closed": 2501,
+        "closed_expectancy_R": -0.07689,
+        "closed_net_R": -192.31214,
+        "closed_net_usd": -28846.82,
+        "eligible_after_friction_day_cluster_lcb_R": -0.18358,
+        "eligible_after_friction_expectancy_R": -0.1528,
+        "eligible_after_friction_net_R": -339.98933,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 79,
-        "eligible_timely_perpetual_closed": 2224,
-        "eligible_timely_perpetual_expectancy_R": -0.05739,
-        "eligible_timely_perpetual_net_R": -127.64641,
+        "eligible_timely_perpetual_closed": 2225,
+        "eligible_timely_perpetual_expectancy_R": -0.05706,
+        "eligible_timely_perpetual_net_R": -126.95099,
         "eligible_timely_perpetual_share": 0.8896,
-        "eligible_timely_perpetual_win_rate": 0.4564,
+        "eligible_timely_perpetual_win_rate": 0.4566,
         "late_closes": 276,
         "late_share_of_closed": 0.1104,
         "losses": 1364,
         "opened": 2509,
-        "timely_closes": 2224,
-        "win_rate": 0.4544,
-        "wins": 1136
+        "timely_closes": 2225,
+        "win_rate": 0.4546,
+        "wins": 1137
       },
       "LDO": {
         "active": 9,
         "breakeven": 0,
-        "closed": 1963,
-        "closed_expectancy_R": -0.1503,
-        "closed_net_R": -295.04062,
-        "closed_net_usd": -44256.09,
-        "eligible_after_friction_day_cluster_lcb_R": -0.218126,
-        "eligible_after_friction_expectancy_R": -0.21617,
-        "eligible_after_friction_net_R": -389.75268,
+        "closed": 1964,
+        "closed_expectancy_R": -0.1533,
+        "closed_net_R": -301.07931,
+        "closed_net_usd": -45161.9,
+        "eligible_after_friction_day_cluster_lcb_R": -0.22116,
+        "eligible_after_friction_expectancy_R": -0.21946,
+        "eligible_after_friction_net_R": -395.90566,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 69,
-        "eligible_timely_perpetual_closed": 1803,
-        "eligible_timely_perpetual_expectancy_R": -0.11927,
-        "eligible_timely_perpetual_net_R": -215.04206,
+        "eligible_timely_perpetual_closed": 1804,
+        "eligible_timely_perpetual_expectancy_R": -0.12255,
+        "eligible_timely_perpetual_net_R": -221.08075,
         "eligible_timely_perpetual_share": 0.9185,
-        "eligible_timely_perpetual_win_rate": 0.4626,
+        "eligible_timely_perpetual_win_rate": 0.4623,
         "late_closes": 160,
         "late_share_of_closed": 0.0815,
-        "losses": 1058,
-        "opened": 1972,
-        "timely_closes": 1803,
-        "win_rate": 0.461,
+        "losses": 1059,
+        "opened": 1973,
+        "timely_closes": 1804,
+        "win_rate": 0.4608,
         "wins": 905
       },
       "LINK": {
-        "active": 6,
+        "active": 5,
         "breakeven": 0,
-        "closed": 3375,
-        "closed_expectancy_R": -0.01996,
-        "closed_net_R": -67.35338,
-        "closed_net_usd": -10103.01,
-        "eligible_after_friction_day_cluster_lcb_R": -0.12079,
-        "eligible_after_friction_expectancy_R": -0.08077,
-        "eligible_after_friction_net_R": -241.59597,
+        "closed": 3376,
+        "closed_expectancy_R": -0.01988,
+        "closed_net_R": -67.12019,
+        "closed_net_usd": -10068.03,
+        "eligible_after_friction_day_cluster_lcb_R": -0.12051,
+        "eligible_after_friction_expectancy_R": -0.08069,
+        "eligible_after_friction_net_R": -241.4202,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 86,
-        "eligible_timely_perpetual_closed": 2991,
-        "eligible_timely_perpetual_expectancy_R": -0.0244,
-        "eligible_timely_perpetual_net_R": -72.98187,
-        "eligible_timely_perpetual_share": 0.8862,
-        "eligible_timely_perpetual_win_rate": 0.4741,
+        "eligible_timely_perpetual_closed": 2992,
+        "eligible_timely_perpetual_expectancy_R": -0.02431,
+        "eligible_timely_perpetual_net_R": -72.74868,
+        "eligible_timely_perpetual_share": 0.8863,
+        "eligible_timely_perpetual_win_rate": 0.4743,
         "late_closes": 384,
-        "late_share_of_closed": 0.1138,
+        "late_share_of_closed": 0.1137,
         "losses": 1778,
         "opened": 3381,
-        "timely_closes": 2991,
-        "win_rate": 0.4732,
-        "wins": 1597
+        "timely_closes": 2992,
+        "win_rate": 0.4733,
+        "wins": 1598
       },
       "LTC": {
         "active": 4,
@@ -20670,30 +20333,30 @@
         "wins": 1397
       },
       "OP": {
-        "active": 7,
+        "active": 6,
         "breakeven": 0,
-        "closed": 3245,
-        "closed_expectancy_R": -0.08041,
-        "closed_net_R": -260.93384,
-        "closed_net_usd": -39140.08,
-        "eligible_after_friction_day_cluster_lcb_R": -0.159282,
-        "eligible_after_friction_expectancy_R": -0.14692,
-        "eligible_after_friction_net_R": -429.15089,
+        "closed": 3246,
+        "closed_expectancy_R": -0.07963,
+        "closed_net_R": -258.48699,
+        "closed_net_usd": -38773.05,
+        "eligible_after_friction_day_cluster_lcb_R": -0.151461,
+        "eligible_after_friction_expectancy_R": -0.14606,
+        "eligible_after_friction_net_R": -426.78388,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 86,
-        "eligible_timely_perpetual_closed": 2921,
-        "eligible_timely_perpetual_expectancy_R": -0.07848,
-        "eligible_timely_perpetual_net_R": -229.24103,
+        "eligible_timely_perpetual_closed": 2922,
+        "eligible_timely_perpetual_expectancy_R": -0.07762,
+        "eligible_timely_perpetual_net_R": -226.79417,
         "eligible_timely_perpetual_share": 0.9002,
-        "eligible_timely_perpetual_win_rate": 0.482,
+        "eligible_timely_perpetual_win_rate": 0.4822,
         "late_closes": 324,
         "late_share_of_closed": 0.0998,
         "losses": 1684,
         "opened": 3252,
-        "timely_closes": 2921,
-        "win_rate": 0.481,
-        "wins": 1561
+        "timely_closes": 2922,
+        "win_rate": 0.4812,
+        "wins": 1562
       },
       "PEPE": {
         "active": 8,
@@ -20904,30 +20567,30 @@
         "wins": 932
       },
       "SUI": {
-        "active": 5,
+        "active": 4,
         "breakeven": 0,
-        "closed": 2824,
-        "closed_expectancy_R": -0.04531,
-        "closed_net_R": -127.96729,
-        "closed_net_usd": -19195.09,
-        "eligible_after_friction_day_cluster_lcb_R": -0.185048,
-        "eligible_after_friction_expectancy_R": -0.10709,
-        "eligible_after_friction_net_R": -271.26673,
+        "closed": 2825,
+        "closed_expectancy_R": -0.04486,
+        "closed_net_R": -126.72032,
+        "closed_net_usd": -19008.05,
+        "eligible_after_friction_day_cluster_lcb_R": -0.183592,
+        "eligible_after_friction_expectancy_R": -0.10658,
+        "eligible_after_friction_net_R": -270.08497,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 86,
-        "eligible_timely_perpetual_closed": 2533,
-        "eligible_timely_perpetual_expectancy_R": -0.04961,
-        "eligible_timely_perpetual_net_R": -125.67287,
+        "eligible_timely_perpetual_closed": 2534,
+        "eligible_timely_perpetual_expectancy_R": -0.0491,
+        "eligible_timely_perpetual_net_R": -124.4259,
         "eligible_timely_perpetual_share": 0.897,
-        "eligible_timely_perpetual_win_rate": 0.4726,
+        "eligible_timely_perpetual_win_rate": 0.4728,
         "late_closes": 291,
         "late_share_of_closed": 0.103,
         "losses": 1492,
         "opened": 2829,
-        "timely_closes": 2533,
-        "win_rate": 0.4717,
-        "wins": 1332
+        "timely_closes": 2534,
+        "win_rate": 0.4719,
+        "wins": 1333
       },
       "TIA": {
         "active": 11,
@@ -21008,56 +20671,56 @@
         "wins": 1054
       },
       "UNI": {
-        "active": 9,
+        "active": 8,
         "breakeven": 0,
-        "closed": 3007,
-        "closed_expectancy_R": -0.0959,
-        "closed_net_R": -288.37396,
-        "closed_net_usd": -43256.09,
-        "eligible_after_friction_day_cluster_lcb_R": -0.173824,
-        "eligible_after_friction_expectancy_R": -0.14714,
-        "eligible_after_friction_net_R": -397.42917,
+        "closed": 3008,
+        "closed_expectancy_R": -0.09537,
+        "closed_net_R": -286.87889,
+        "closed_net_usd": -43031.83,
+        "eligible_after_friction_day_cluster_lcb_R": -0.171696,
+        "eligible_after_friction_expectancy_R": -0.14656,
+        "eligible_after_friction_net_R": -395.9991,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 85,
-        "eligible_timely_perpetual_closed": 2701,
-        "eligible_timely_perpetual_expectancy_R": -0.08569,
-        "eligible_timely_perpetual_net_R": -231.4429,
-        "eligible_timely_perpetual_share": 0.8982,
-        "eligible_timely_perpetual_win_rate": 0.4669,
+        "eligible_timely_perpetual_closed": 2702,
+        "eligible_timely_perpetual_expectancy_R": -0.0851,
+        "eligible_timely_perpetual_net_R": -229.94783,
+        "eligible_timely_perpetual_share": 0.8983,
+        "eligible_timely_perpetual_win_rate": 0.4671,
         "late_closes": 306,
-        "late_share_of_closed": 0.1018,
+        "late_share_of_closed": 0.1017,
         "losses": 1601,
         "opened": 3016,
-        "timely_closes": 2701,
-        "win_rate": 0.4676,
-        "wins": 1406
+        "timely_closes": 2702,
+        "win_rate": 0.4678,
+        "wins": 1407
       },
       "WIF": {
-        "active": 10,
+        "active": 9,
         "breakeven": 0,
-        "closed": 2727,
-        "closed_expectancy_R": -0.13456,
-        "closed_net_R": -366.94225,
-        "closed_net_usd": -55041.34,
-        "eligible_after_friction_day_cluster_lcb_R": -0.266388,
-        "eligible_after_friction_expectancy_R": -0.27457,
-        "eligible_after_friction_net_R": -669.94365,
+        "closed": 2728,
+        "closed_expectancy_R": -0.13413,
+        "closed_net_R": -365.90333,
+        "closed_net_usd": -54885.5,
+        "eligible_after_friction_day_cluster_lcb_R": -0.266056,
+        "eligible_after_friction_expectancy_R": -0.27408,
+        "eligible_after_friction_net_R": -669.0363,
         "eligible_after_friction_research_status": "not_positive_after_cost",
         "eligible_day_breadth_ready": true,
         "eligible_distinct_entry_utc_days": 82,
-        "eligible_timely_perpetual_closed": 2440,
-        "eligible_timely_perpetual_expectancy_R": -0.14166,
-        "eligible_timely_perpetual_net_R": -345.64559,
+        "eligible_timely_perpetual_closed": 2441,
+        "eligible_timely_perpetual_expectancy_R": -0.14117,
+        "eligible_timely_perpetual_net_R": -344.60667,
         "eligible_timely_perpetual_share": 0.8948,
-        "eligible_timely_perpetual_win_rate": 0.468,
+        "eligible_timely_perpetual_win_rate": 0.4683,
         "late_closes": 287,
         "late_share_of_closed": 0.1052,
         "losses": 1448,
         "opened": 2737,
-        "timely_closes": 2440,
-        "win_rate": 0.469,
-        "wins": 1279
+        "timely_closes": 2441,
+        "win_rate": 0.4692,
+        "wins": 1280
       },
       "WLD": {
         "active": 8,
@@ -21138,18 +20801,18 @@
         "wins": 1445
       }
     },
-    "total_research_notional_usd": 1190620000.0
+    "total_research_notional_usd": 1190650000.0
   },
   "friction_stress_scenario": {
-    "additional_assumed_cost_usd": 1258198.92,
+    "additional_assumed_cost_usd": 1258306.33,
     "assumption": "entry bid-ask crossing plus hypothetical impact; not observed fills",
-    "modeled_closes": 118723,
-    "net_R": -16662.09682,
-    "net_pnl_usd": -2499314.52
+    "modeled_closes": 118731,
+    "net_R": -16660.55993,
+    "net_pnl_usd": -2499083.99
   },
   "late_closed_this_run": 0,
   "late_closures": 11737,
-  "ledger_tip_sha256": "3b0f0347c4eacd0d7004deafcd884e4d7dd533cd290740f4917acfe7cc86e170",
+  "ledger_tip_sha256": "e1e40a11e08607ff91c1025b5d40e3d0d007deaf1f6a475b1e094accee2bb41a",
   "limitations": [
     "Correlated trades are not independent evidence of edge",
     "Fixed-horizon only; NO stop-loss, take-profit or interim exit; delayed observations excluded from eligible sample",
@@ -21169,12 +20832,12 @@
     "validated_real_public_quotes": 48,
     "validated_spot_proxy_quotes": 2
   },
-  "losses": 63382,
+  "losses": 63383,
   "max_closed_equity_drawdown_usd": 1288965.75,
   "missed_due_snapshots": 0,
-  "net_R": -8284.96814,
-  "net_expectancy_R": -0.06976,
-  "net_pnl_usd": -1242745.22,
+  "net_R": -8282.7152,
+  "net_expectancy_R": -0.06973,
+  "net_pnl_usd": -1242407.28,
   "observation_heartbeat": {
     "attempted_symbols": [],
     "attested_by_real_quote": false,
@@ -21183,20 +20846,20 @@
     "observed_at": null,
     "provider": null
   },
-  "open": 291,
+  "open": 286,
   "opportunity_history": {
     "append_only": true,
     "daily_shards": 40,
-    "head_sha256": "a8e01d8ee66f42ea8fbb2daed8021561877d636191ebb97740ee89f4bb3ce207",
+    "head_sha256": "b82110473c9303f6bfa9f93298caf1cadbafd7ad27f72c0c31102be1941d4ee4",
     "individual_opportunities_not_reconstructed": true,
     "legacy_file_compressed": true,
     "legacy_file_frozen": true,
     "path": "data/opportunity_history/2027-01-01.jsonl",
-    "rows": 8135,
+    "rows": 8136,
     "version": "opportunity-history-hash-chain-v2-daily-shards"
   },
   "pending": 0,
-  "profit_factor": 0.8736,
+  "profit_factor": 0.8737,
   "provider_observations": 48,
   "scheduling_diagnostics": {
     "allowed_new_entry_horizons_hours": [
@@ -21207,26 +20870,25 @@
       12,
       24
     ],
-    "clean_future_10m_intervals_to_reach_90pct": 66,
-    "clean_future_10m_intervals_to_reach_95pct": 66,
+    "clean_future_10m_intervals_to_reach_90pct": 65,
+    "clean_future_10m_intervals_to_reach_95pct": 65,
     "coverage_recovery_projection_is_counterfactual": true,
     "coverage_windows_are_diagnostics_only": true,
     "degraded_after_minutes": 45,
     "entry_sampling_quality_gate": "recovering_scheduler_coverage",
-    "estimated_10m_slot_coverage": 0.75,
-    "estimated_distinct_10m_observation_intervals": 69,
+    "estimated_10m_slot_coverage": 0.7527,
+    "estimated_distinct_10m_observation_intervals": 70,
     "estimated_missed_10m_slots": 23,
     "horizon_sampling_quality_gate": "all_horizons_adequate_cadence",
     "jitter_tolerance_minutes": 3,
     "last_12_observed_gap_coverage": 0.3429,
     "last_36_observed_gap_coverage": 0.6034,
     "max_observed_gap_minutes": 240.88,
-    "near_duplicate_fast_intervals": 3,
+    "near_duplicate_fast_intervals": 2,
     "normal_requested_new": 44,
     "note": "GitHub Actions cron is best-effort; late exits remain excluded from evidence",
-    "prior_observation_gap_minutes": 10.005,
+    "prior_observation_gap_minutes": 10.009,
     "recent_observation_gaps_minutes": [
-      4.691,
       10.005,
       10.005,
       10.005,
@@ -21297,7 +20959,8 @@
       10.011,
       10.005,
       10.008,
-      10.005
+      10.005,
+      10.009
     ],
     "recent_observed_intervals": 72,
     "recovery_throttled": false,
@@ -21601,15 +21264,15 @@
     },
     "CROSS-v1 / 8h": {
       "evidence": "multi-regime validation needed",
-      "expectancy_R": -0.29179,
-      "n": 218,
-      "net_R": -63.61038
+      "expectancy_R": -0.28363,
+      "n": 219,
+      "net_R": -62.11531
     },
     "CTRL-v1 / 12h": {
       "evidence": "multi-regime validation needed",
-      "expectancy_R": -0.07819,
-      "n": 3104,
-      "net_R": -242.69382
+      "expectancy_R": -0.08011,
+      "n": 3105,
+      "net_R": -248.73251
     },
     "CTRL-v1 / 1h": {
       "evidence": "multi-regime validation needed",
@@ -21619,9 +21282,9 @@
     },
     "CTRL-v1 / 24h": {
       "evidence": "multi-regime validation needed",
-      "expectancy_R": -0.03751,
-      "n": 2232,
-      "net_R": -83.72975
+      "expectancy_R": -0.03699,
+      "n": 2233,
+      "net_R": -82.59454
     },
     "CTRL-v1 / 2h": {
       "evidence": "multi-regime validation needed",
@@ -21637,9 +21300,9 @@
     },
     "CTRL-v1 / 8h": {
       "evidence": "multi-regime validation needed",
-      "expectancy_R": -0.08412,
-      "n": 3547,
-      "net_R": -298.37415
+      "expectancy_R": -0.08341,
+      "n": 3548,
+      "net_R": -295.92729
     },
     "DC-v1 / 12h": {
       "evidence": "multi-regime validation needed",
@@ -21871,9 +21534,9 @@
     },
     "MR-proxy-v1 / 24h": {
       "evidence": "multi-regime validation needed",
-      "expectancy_R": 0.05849,
-      "n": 2295,
-      "net_R": 134.22566
+      "expectancy_R": 0.05876,
+      "n": 2296,
+      "net_R": 134.92109
     },
     "MR-proxy-v1 / 2h": {
       "evidence": "multi-regime validation needed",
@@ -21889,9 +21552,9 @@
     },
     "MR-proxy-v1 / 8h": {
       "evidence": "multi-regime validation needed",
-      "expectancy_R": -0.07767,
-      "n": 3805,
-      "net_R": -295.51728
+      "expectancy_R": -0.07732,
+      "n": 3806,
+      "net_R": -294.27032
     },
     "MR-v3 / 12h": {
       "evidence": "multi-regime validation needed",
@@ -21907,9 +21570,9 @@
     },
     "MR-v3 / 24h": {
       "evidence": "multi-regime validation needed",
-      "expectancy_R": 0.20717,
-      "n": 878,
-      "net_R": 181.89432
+      "expectancy_R": 0.20812,
+      "n": 879,
+      "net_R": 182.93324
     },
     "MR-v3 / 2h": {
       "evidence": "multi-regime validation needed",
@@ -21973,9 +21636,9 @@
     },
     "RSI-v1 / 1h": {
       "evidence": "multi-regime validation needed",
-      "expectancy_R": -0.03266,
-      "n": 1702,
-      "net_R": -55.58656
+      "expectancy_R": -0.0325,
+      "n": 1703,
+      "net_R": -55.35337
     },
     "RSI-v1 / 24h": {
       "evidence": "multi-regime validation needed",
@@ -22362,12 +22025,12 @@
       "net_R": -24.14146
     }
   },
-  "timestamp": "2027-01-01T12:45:47.833088Z",
-  "total_round_trip_fees_usd": 1187710.0,
+  "timestamp": "2027-01-01T12:55:48.371136Z",
+  "total_round_trip_fees_usd": 1187790.0,
   "universe_size": 48,
   "universe_version": "2026-10-16-v3",
-  "verified_events": 237833,
-  "win_rate": 0.4663,
-  "wins": 55388,
+  "verified_events": 237844,
+  "win_rate": 0.4664,
+  "wins": 55395,
   "workflow_interval_note": "GitHub scheduled triggers are best-effort"
 }
